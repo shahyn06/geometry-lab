@@ -1,0 +1,66 @@
+/* Geometry Lab — topic module styles (graph, controls, lessons, solved examples) */
+
+.geo-layout{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:20px;align-items:start;margin-top:20px}
+@media (max-width:900px){.geo-layout{grid-template-columns:1fr}}
+
+.geo-panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px #33255e0d}
+.geo-panel h2{margin:0 0 6px;font-size:1.15rem;color:var(--ink)}
+.geo-panel h3{margin:18px 0 6px;font-size:1rem;color:var(--ink)}
+.geo-panel p{color:var(--muted);line-height:1.9;margin:6px 0}
+.geo-panel .formula{background:var(--surface-inset);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;overflow-x:auto;text-align:center;color:var(--ink)}
+
+.point-controls{display:grid;gap:14px;margin-top:8px}
+.point-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface-inset)}
+.point-card header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.point-card .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.point-card header strong{color:var(--ink)}
+.point-xyz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.point-xyz label{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}
+.point-xyz input{width:100%;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;text-align:center}
+.point-z{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+.point-z input[type=range]{flex:1;accent-color:var(--teal)}
+
+.geo-readout{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.geo-readout .metric{flex:1 1 140px;background:var(--surface-raised);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.geo-readout .metric span{display:block;font-size:.8rem;color:var(--muted)}
+.geo-readout .metric strong{font-size:1.15rem;color:var(--teal-dark)}
+:root[data-theme="dark"] .geo-readout .metric strong{color:var(--teal)}
+
+.graph3d-wrap{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.graph3d{display:block;width:100%;height:520px;touch-action:none;cursor:grab}
+.graph3d:active{cursor:grabbing}
+@media (max-width:900px){.graph3d{height:420px}}
+.graph3d-tools{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:6px}
+.graph3d-tools button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--teal-dark);font-size:1.1rem;cursor:pointer;box-shadow:0 2px 8px #33255e14}
+:root[data-theme="dark"] .graph3d-tools button{color:var(--teal)}
+.graph3d-hint{margin:0;padding:8px 14px;font-size:.82rem;color:var(--muted);background:var(--surface-inset);border-top:1px solid var(--line)}
+.grid-line{stroke:var(--graph-grid);stroke-width:1}
+.grid-axis{stroke:var(--graph-axis);stroke-width:1.2;opacity:.55}
+.axis-line{stroke-width:2}
+.axis-x{stroke:#c0524a}.axis-y{stroke:#7c5cd6}.axis-z{stroke:#cf8342}
+.axis-label{font-size:17px;font-weight:700;font-style:italic}
+.axis-label.axis-x{fill:#c0524a}.axis-label.axis-y{fill:#7c5cd6}.axis-label.axis-z{fill:#cf8342}
+.tick-label{font-size:11px;fill:var(--graph-muted);text-anchor:middle}
+.origin-label{font-style:italic;font-weight:700}
+.proj-line{stroke:var(--graph-muted);stroke-width:1.2;stroke-dasharray:5 5;opacity:.8}
+.proj-dot{fill:var(--graph-muted)}
+.point-hit{fill:transparent}
+.point-dot{stroke:#fff;stroke-width:2}
+.point-label{font-size:14px;font-weight:700}
+.scene-segment{stroke-linecap:round}
+
+/* Lessons + solved examples */
+.geo-section{margin-top:26px}
+.geo-section>h2{color:var(--ink);font-size:1.3rem;margin:0 0 4px}
+.geo-section>.lead{color:var(--muted);line-height:1.9;margin:0 0 14px}
+.example-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 10px 30px #33255e0d}
+.example-card h3{margin:0 0 8px;color:var(--ink);font-size:1.05rem}
+.example-card .q{color:var(--ink);line-height:1.9}
+.solution-steps{margin:12px 0 0;padding:0;list-style:none;counter-reset:step}
+.solution-steps li{position:relative;padding:10px 14px;margin:8px 0;background:var(--surface-inset);border:1px solid var(--line);border-radius:12px;color:var(--muted);line-height:1.9}
+.solution-steps li .math{color:var(--ink)}
+.example-answer{margin-top:12px;background:var(--surface-green);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink)}
+.example-answer strong{color:var(--teal-dark)}
+:root[data-theme="dark"] .example-answer strong{color:var(--teal)}
+.try-btn{margin-top:12px}
+.note-flag{background:#fbf0d8;border:1px solid #efdfb9;color:#8f6927;border-radius:12px;padding:10px 14px;margin-top:10px;line-height:1.8}
