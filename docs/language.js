@@ -30,7 +30,9 @@
     ['Equations of a line','معادلات الخط المستقيم'],['Vector, parametric and symmetric forms','الاتجاهية والبارامترية والمتماثلة'],['Line equations lab','معمل معادلات الخط المستقيم'],
     ['A line through a point in a known direction','خط يمر بنقطة في اتجاه معلوم'],['The three forms','الصور الثلاث'],
     ['Two lines in space','خطان في الفراغ'],['Intersection, skewness and point-line distance','التقاطع والتخالف ومسافة نقطة عن خط'],['Two lines lab','معمل خطين في الفراغ'],
-    ['Two lines and a point in space','خطان ونقطة في الفراغ'],['The four cases','الحالات الأربع']
+    ['Two lines and a point in space','خطان ونقطة في الفراغ'],['The four cases','الحالات الأربع'],
+    ['The plane','المستوى'],['Normals, distances and plane intersections','النواظم والمسافات وتقاطع المستويات'],['Plane lab','معمل المستوى'],
+    ['The plane — equation and distance','المستوى — المعادلة والمسافة'],['Intersection of three planes','تقاطع ثلاثة مستويات']
   ]);
   const en=new Map([...ar].map(([a,b])=>[b,a]));
   function translate(text){const map=language==='ar'?ar:en;return map.get(text)??text;}

@@ -1177,3 +1177,139 @@ function initTwolines() {
 }
 function ensureTwolines() { if (!twolinesGraph) twolinesGraph = initTwolines(); else twolinesGraph.reset(); }
 document.querySelectorAll('[data-workspace="twolines"]').forEach(b => b.addEventListener('click', ensureTwolines));
+
+/* ============================================================
+   Topic 8 — المستوى: المعادلة، مسافة نقطة عنه، تقاطع ثلاثة مستويات (Lecture 8)
+   ============================================================ */
+const PLANES_EXAMPLES = [
+  {
+    title: 'Lecture 8 — مثال 1: تقاطع في نقطة',
+    q: 'Find the point of intersection of the three planes: <bdi dir="ltr">2x + y + 6z − 7 = 0</bdi>, <bdi dir="ltr">3x + 4y + 3z + 8 = 0</bdi>, <bdi dir="ltr">x − 2y − 4z − 9 = 0</bdi>.',
+    steps: [
+      'النواظم: <span class="math" dir="ltr">N<sub>1</sub> = (2, 1, 6)</span> ، <span class="math" dir="ltr">N<sub>2</sub> = (3, 4, 3)</span> ، <span class="math" dir="ltr">N<sub>3</sub> = (1, −2, −4)</span>',
+      'لا يوجد مستويان متوازيان: النسب <span class="math" dir="ltr">2/3 ≠ 1/4 ≠ 6/3</span> غير متناسبة.',
+      'الضرب الثلاثي القياسي للنواظم:',
+      '<span class="math" dir="ltr">N<sub>1</sub> · (N<sub>2</sub> × N<sub>3</sub>) = <span class="det"><i>2</i><i>1</i><i>6</i><i>3</i><i>4</i><i>3</i><i>1</i><i>−2</i><i>−4</i></span> = −65 ≠ 0</span>',
+      'النواظم غير مستوية، إذن المستويات تتقاطع في نقطة واحدة. بحل النظام (حذف y ثم z):',
+      '<span class="math" dir="ltr">x = 3 ، y = −5 ، z = 1</span>',
+      'تحقق بالتعويض: الأول: <span class="math" dir="ltr">6 − 5 + 6 = 7</span> ✓، الثاني: <span class="math" dir="ltr">9 − 20 + 3 = −8</span> ✓، الثالث: <span class="math" dir="ltr">3 + 10 − 4 = 9</span> ✓',
+    ],
+    answer: 'نقطة التقاطع الوحيدة: <bdi dir="ltr">(3, −5, 1)</bdi>.',
+    scene: { plane: [2, 1, 6, -7], s: [3, -5, 1] },
+  },
+  {
+    title: 'Lecture 8 — مثال 2: تقاطع في خط',
+    q: 'Find the intersection of the three planes: <bdi dir="ltr">x − 5y + 2z − 10 = 0</bdi>, <bdi dir="ltr">x + 7y − 2z + 6 = 0</bdi>, <bdi dir="ltr">8x + 5y + z − 20 = 0</bdi>.',
+    steps: [
+      'النواظم: <span class="math" dir="ltr">N<sub>1</sub> = (1, −5, 2)</span> ، <span class="math" dir="ltr">N<sub>2</sub> = (1, 7, −2)</span> ، <span class="math" dir="ltr">N<sub>3</sub> = (8, 5, 1)</span>',
+      'الضرب الثلاثي: <span class="math" dir="ltr">N<sub>1</sub> · (N<sub>2</sub> × N<sub>3</sub>) = 17 + 85 − 102 = 0</span> — النواظم مستوية، فالتقاطع خط أو لا شيء.',
+      'نحذف بين الأول والثاني: <span class="math" dir="ltr">(م2) − (م1): 12y − 4z + 16 = 0 ⟹ z = 3y + 4</span>',
+      'نعوّض في الأول: <span class="math" dir="ltr">x − 5y + 2(3y + 4) = 10 ⟹ x + y = 2</span>',
+      'ونفس العلاقة x + y = 2 تخرج من المستوى الثالث أيضًا (بالتعويض: <span class="math" dir="ltr">8x + 5y + z = 20</span> محققة لكل t) — لا تناقض، إذن التقاطع خط.',
+      'نفرض <span class="math" dir="ltr">x = t</span> فيكون <span class="math" dir="ltr">y = 2 − t</span> و <span class="math" dir="ltr">z = 3(2 − t) + 4 = 10 − 3t</span>.',
+    ],
+    answer: 'خط التقاطع: <bdi dir="ltr">x = t ، y = 2 − t ، z = 10 − 3t</bdi> — يمر بالنقطة (0, 2, 10) واتجاهه (1, −1, −3).',
+    scene: { plane: [1, -5, 2, -10], s: [0, 2, 10] },
+  },
+  {
+    title: 'Lecture 8 — مثال: مسافة نقطة عن مستوى',
+    q: 'Find the distance from the point <bdi dir="ltr">S(1, 1, 3)</bdi> to the plane <bdi dir="ltr">3x + 2y + 6z = 6</bdi>.',
+    steps: [
+      'نكتب المعادلة بالصورة العامة: <span class="math" dir="ltr">3x + 2y + 6z − 6 = 0</span>، إذن <span class="math" dir="ltr">A = 3 ، B = 2 ، C = 6 ، D = −6</span>',
+      'نعوّض بإحداثيات S في صيغة المسافة:',
+      '<span class="math" dir="ltr">d = |3(1) + 2(1) + 6(3) − 6| / √(3² + 2² + 6²) = |3 + 2 + 18 − 6| / √49</span>',
+      '<span class="math" dir="ltr">d = 17 / 7</span>',
+    ],
+    answer: 'المسافة: <bdi dir="ltr">17/7 ≈ 2.43</bdi> وحدة.',
+    scene: { plane: [3, 2, 6, -6], s: [1, 1, 3] },
+  },
+];
+
+let planesGraph = null;
+function initPlanes() {
+  const state = { plane: { A: 3, B: 2, C: 6, D: -6 }, S: { x: 1, y: 1, z: 3 } };
+  const graph = new Graph3D($('#planes-graph'), {
+    onPointMove: (id) => {
+      if (id === 'S') { Object.assign(state.S, graph.points.get('S').pos); cardS.sync(); update(); }
+    },
+  });
+  graph.addPoint('S', state.S, { color: '#3d9a50', label: 'S' });
+  graph.addExtra((g, project) => {
+    const { A, B, C, D } = state.plane;
+    const n2 = A * A + B * B + C * C;
+    if (n2 < 1e-9) return;
+    const H = { x: -D * A / n2, y: -D * B / n2, z: -D * C / n2 };
+    const n = { x: A, y: B, z: C };
+    const ref = Math.abs(C) < Math.abs(A) + Math.abs(B) ? { x: 0, y: 0, z: 1 } : { x: 0, y: 1, z: 0 };
+    let u = { x: n.y * ref.z - n.z * ref.y, y: n.z * ref.x - n.x * ref.z, z: n.x * ref.y - n.y * ref.x };
+    const ul = Math.hypot(u.x, u.y, u.z) || 1;
+    u = { x: u.x / ul, y: u.y / ul, z: u.z / ul };
+    const v = { x: n.y * u.z - n.z * u.y, y: n.z * u.x - n.x * u.z, z: n.x * u.y - n.y * u.x };
+    const R = 4.6;
+    const corner = (su, sv) => project({ x: H.x + R * (su * u.x + sv * v.x), y: H.y + R * (su * u.y + sv * v.y), z: H.z + R * (su * u.z + sv * v.z) });
+    const pts = [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)].map(p => `${p.x},${p.y}`).join(' ');
+    svgEl('polygon', { points: pts, fill: '#7c5cd622', stroke: '#7c5cd6', 'stroke-width': 1.6 }, g);
+    for (const t of [-0.5, 0, 0.5]) {
+      const a = project({ x: H.x + R * t * u.x - R * v.x, y: H.y + R * t * u.y - R * v.y, z: H.z + R * t * u.z - R * v.z });
+      const b = project({ x: H.x + R * t * u.x + R * v.x, y: H.y + R * t * u.y + R * v.y, z: H.z + R * t * u.z + R * v.z });
+      svgEl('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: '#7c5cd6', 'stroke-width': 0.8, opacity: 0.35 }, g);
+      const c = project({ x: H.x - R * u.x + R * t * v.x, y: H.y - R * u.y + R * t * v.y, z: H.z - R * u.z + R * t * v.z });
+      const d = project({ x: H.x + R * u.x + R * t * v.x, y: H.y + R * u.y + R * t * v.y, z: H.z + R * u.z + R * t * v.z });
+      svgEl('line', { x1: c.x, y1: c.y, x2: d.x, y2: d.y, stroke: '#7c5cd6', 'stroke-width': 0.8, opacity: 0.35 }, g);
+    }
+  });
+  graph.reset();
+
+  const controls = $('#planes-controls');
+  const coefCard = document.createElement('div');
+  coefCard.className = 'point-card';
+  coefCard.innerHTML = `
+    <header><span class="dot" style="background:#7c5cd6"></span><strong>معاملات المستوى</strong></header>
+    <div class="point-xyz">
+      <label>A <input type="number" step="1" data-k="A" value="${state.plane.A}"></label>
+      <label>B <input type="number" step="1" data-k="B" value="${state.plane.B}"></label>
+      <label>C <input type="number" step="1" data-k="C" value="${state.plane.C}"></label>
+      <label>D <input type="number" step="1" data-k="D" value="${state.plane.D}"></label>
+    </div>`;
+  controls.appendChild(coefCard);
+  const coefInputs = Object.fromEntries([...coefCard.querySelectorAll('input')].map(i => [i.dataset.k, i]));
+  for (const inp of Object.values(coefInputs)) inp.addEventListener('input', () => {
+    const val = parseFloat(inp.value);
+    if (Number.isFinite(val)) { state.plane[inp.dataset.k] = val; update(); }
+  });
+  const cardS = pointCard(controls, { label: 'النقطة S', color: '#3d9a50', pos: state.S, onChange: () => { graph.setPoint('S', state.S); update(); } });
+
+  function update() {
+    const { A, B, C, D } = state.plane, S = state.S;
+    const n2 = A * A + B * B + C * C;
+    if (n2 < 1e-9) {
+      $('#planes-readout').innerHTML = '<div class="metric"><span>تنبيه</span><strong>لا يوجد مستوى: A و B و C كلها صفر</strong></div>';
+      if (graph.points.has('F')) { graph.points.delete('F'); }
+      graph.render();
+      return;
+    }
+    const val = A * S.x + B * S.y + C * S.z + D;
+    const dist = Math.abs(val) / Math.sqrt(n2);
+    const t = -val / n2;
+    const F = { x: S.x + t * A, y: S.y + t * B, z: S.z + t * C };
+    if (!graph.points.has('F')) { graph.addPoint('F', F, { color: '#cf8342', label: 'F', draggable: false }); graph.addSegment('S', 'F', { color: '#cf8342', width: 2, dash: true }); }
+    else graph.setPoint('F', F);
+    $('#planes-readout').innerHTML = `
+      <div class="metric"><span>الناظم N</span><strong dir="ltr">(${fmt(A)}, ${fmt(B)}, ${fmt(C)})</strong></div>
+      <div class="metric"><span>مسافة S عن المستوى</span><strong dir="ltr">${fmt(dist)}</strong></div>
+      <div class="metric"><span>قدم العمود F</span><strong dir="ltr">(${fmt(F.x)}, ${fmt(F.y)}, ${fmt(F.z)})</strong></div>`;
+    graph.render();
+  }
+  renderExamples($('#planes-examples'), PLANES_EXAMPLES, (scene) => {
+    Object.assign(state.plane, { A: scene.plane[0], B: scene.plane[1], C: scene.plane[2], D: scene.plane[3] });
+    Object.assign(state.S, { x: scene.s[0], y: scene.s[1], z: scene.s[2] });
+    for (const [k, inp] of Object.entries(coefInputs)) inp.value = state.plane[k];
+    graph.setPoint('S', state.S);
+    cardS.sync(); update();
+    $('#planes-graph').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  update();
+  return graph;
+}
+function ensurePlanes() { if (!planesGraph) planesGraph = initPlanes(); else planesGraph.reset(); }
+document.querySelectorAll('[data-workspace="planes"]').forEach(b => b.addEventListener('click', ensurePlanes));
