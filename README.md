@@ -21,8 +21,8 @@ Content: Saeed's handwritten lecture notebook for Analytical Geometry 2 (Menoufi
 University, Faculty of Science — course M115), cross-checked against the course book
 *Lecture Notes in Analytical Geometry II* (Dr. Manar Abd Alla Maher). Every workspace
 has a free-pan 3D graph (mouse + touch, draggable points) and an application section
-(التطبيق) with the notebook's own questions solved step by step — including flags
-where the notebook's arithmetic slips.
+(التطبيق) with the notebook's own questions (in English, as written in the lectures)
+solved step by step in Arabic.
 
 1. **الإحداثيات والمسافة** — 3D coordinates, distance between two points, midpoint
 2. **الكرة** — the sphere: standard & general forms, diameter, sphere-or-not checks

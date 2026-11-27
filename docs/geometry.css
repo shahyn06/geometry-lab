@@ -64,3 +64,9 @@
 :root[data-theme="dark"] .example-answer strong{color:var(--teal)}
 .try-btn{margin-top:12px}
 .note-flag{background:#fbf0d8;border:1px solid #efdfb9;color:#8f6927;border-radius:12px;padding:10px 14px;margin-top:10px;line-height:1.8}
+
+/* Mathematical font for formulas + determinant grids */
+.math, .formula { font-family: 'STIX Two Math', 'Latin Modern Math', 'Cambria Math', 'STIXGeneral', 'DejaVu Serif', serif; font-size: 1.07em; letter-spacing: .01em; }
+.det { display: inline-grid; grid-template-columns: repeat(3, 1.55em); text-align: center; border-left: 2px solid currentColor; border-right: 2px solid currentColor; padding: 0 .2em; margin: 0 .15em; vertical-align: middle; }
+.det i { font-style: normal; line-height: 1.5; }
+.example-card .q { font-size: 1.03rem; line-height: 1.65; }

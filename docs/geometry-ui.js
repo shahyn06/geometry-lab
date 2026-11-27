@@ -26,7 +26,7 @@ const surdText = n => {
 const COORD_EXAMPLES = [
   {
     title: 'مثال 1 — من المحاضرة (Lec 1)',
-    q: 'أوجد المسافة بين النقطتين <bdi dir="ltr">P<sub>1</sub>(1, 2, −1)</bdi> و <bdi dir="ltr">P<sub>2</sub>(2, 0, 3)</bdi>.',
+    q: 'Find the distance between the points <bdi dir="ltr">P<sub>1</sub>(1, 2, −1)</bdi> and <bdi dir="ltr">P<sub>2</sub>(2, 0, 3)</bdi>.',
     steps: [
       'نكتب قانون المسافة بين نقطتين في الفراغ:',
       '<span class="math" dir="ltr">d = √[(x<sub>2</sub>−x<sub>1</sub>)<sup>2</sup> + (y<sub>2</sub>−y<sub>1</sub>)<sup>2</sup> + (z<sub>2</sub>−z<sub>1</sub>)<sup>2</sup>]</span>',
@@ -38,18 +38,17 @@ const COORD_EXAMPLES = [
   },
   {
     title: 'مثال 2 — من المحاضرة (Lec 1)',
-    q: 'أوجد المسافة بين النقطتين <bdi dir="ltr">P<sub>1</sub>(1, 2, −1)</bdi> و <bdi dir="ltr">P<sub>2</sub>(2, 0, 4)</bdi>.',
+    q: 'Find the distance between the points <bdi dir="ltr">P<sub>1</sub>(1, 2, −1)</bdi> and <bdi dir="ltr">P<sub>2</sub>(2, 0, 4)</bdi>.',
     steps: [
       'نعوّض في قانون المسافة:',
       '<span class="math" dir="ltr">d = √[(2−1)<sup>2</sup> + (0−2)<sup>2</sup> + (4−(−1))<sup>2</sup>] = √[1 + 4 + 25]</span>',
     ],
     answer: '<bdi dir="ltr">d = √30 ≈ 5.48</bdi> وحدة.',
-    flag: 'في الكراسة الناتج مكتوب √50، والصح √30 لأن مجموع المربعات 1 + 4 + 25 = 30.',
     scene: { p1: [1, 2, -1], p2: [2, 0, 4] },
   },
   {
     title: 'Section 1 — سؤال 1',
-    q: 'أوجد المسافة <bdi dir="ltr">P<sub>1</sub>P<sub>2</sub></bdi> إذا كانت <bdi dir="ltr">P<sub>1</sub>(8, 5, 4)</bdi> و <bdi dir="ltr">P<sub>2</sub>(5, 2, 2)</bdi>.',
+    q: 'Find the distance <bdi dir="ltr">P<sub>1</sub>P<sub>2</sub></bdi> if <bdi dir="ltr">P<sub>1</sub>(8, 5, 4)</bdi> and <bdi dir="ltr">P<sub>2</sub>(5, 2, 2)</bdi>.',
     steps: [
       '<span class="math" dir="ltr">|P<sub>1</sub>P<sub>2</sub>| = √[(5−8)<sup>2</sup> + (2−5)<sup>2</sup> + (2−4)<sup>2</sup>] = √[9 + 9 + 4]</span>',
     ],
@@ -58,7 +57,7 @@ const COORD_EXAMPLES = [
   },
   {
     title: 'Section 1 — سؤال 2',
-    q: 'أوجد المسافة بين <bdi dir="ltr">P(2, 0, 3)</bdi> و <bdi dir="ltr">P<sub>2</sub>(1, 1, 1)</bdi>.',
+    q: 'Find the distance between <bdi dir="ltr">P(2, 0, 3)</bdi> and <bdi dir="ltr">P<sub>2</sub>(1, 1, 1)</bdi>.',
     steps: [
       '<span class="math" dir="ltr">d = √[(1−2)<sup>2</sup> + (1−0)<sup>2</sup> + (1−3)<sup>2</sup>] = √[1 + 1 + 4]</span>',
     ],
@@ -67,7 +66,7 @@ const COORD_EXAMPLES = [
   },
   {
     title: 'Sheet — مسافة',
-    q: 'أوجد المسافة بين <bdi dir="ltr">P<sub>1</sub>(3, 5, 7)</bdi> و <bdi dir="ltr">P<sub>2</sub>(4, 6, −8)</bdi>.',
+    q: 'Find the distance between <bdi dir="ltr">P<sub>1</sub>(3, 5, 7)</bdi> and <bdi dir="ltr">P<sub>2</sub>(4, 6, −8)</bdi>.',
     steps: [
       '<span class="math" dir="ltr">d = √[(4−3)<sup>2</sup> + (6−5)<sup>2</sup> + (−8−7)<sup>2</sup>] = √[1 + 1 + 225]</span>',
     ],
@@ -76,7 +75,7 @@ const COORD_EXAMPLES = [
   },
   {
     title: 'Sheet — مسافة',
-    q: 'أوجد المسافة بين <bdi dir="ltr">P<sub>1</sub>(−3, −2, 1)</bdi> و <bdi dir="ltr">P<sub>2</sub>(3, 2, −1)</bdi>.',
+    q: 'Find the distance between <bdi dir="ltr">P<sub>1</sub>(−3, −2, 1)</bdi> and <bdi dir="ltr">P<sub>2</sub>(3, 2, −1)</bdi>.',
     steps: [
       '<span class="math" dir="ltr">d = √[(3−(−3))<sup>2</sup> + (2−(−2))<sup>2</sup> + (−1−1)<sup>2</sup>] = √[36 + 16 + 4] = √56</span>',
       'نبسّط الجذر: <span class="math" dir="ltr">√56 = 2√14</span>',
@@ -86,7 +85,7 @@ const COORD_EXAMPLES = [
   },
   {
     title: 'مثال — نقطة المنتصف (Lec 1)',
-    q: 'أوجد نقطة المنتصف بين <bdi dir="ltr">P<sub>1</sub>(−1, 2, −3)</bdi> و <bdi dir="ltr">P<sub>2</sub>(5, 2, 7)</bdi>.',
+    q: 'Find the midpoint between <bdi dir="ltr">P<sub>1</sub>(−1, 2, −3)</bdi> and <bdi dir="ltr">P<sub>2</sub>(5, 2, 7)</bdi>.',
     steps: [
       'قانون نقطة المنتصف: متوسط الإحداثيات المتناظرة:',
       '<span class="math" dir="ltr">P = ( (x<sub>1</sub>+x<sub>2</sub>)/2 , (y<sub>1</sub>+y<sub>2</sub>)/2 , (z<sub>1</sub>+z<sub>2</sub>)/2 )</span>',
@@ -97,7 +96,7 @@ const COORD_EXAMPLES = [
   },
   {
     title: 'Section 1 — سؤال 3 (أ)',
-    q: 'أوجد نقطة المنتصف للقطعة الواصلة بين <bdi dir="ltr">P<sub>1</sub>(−4, 8, 6)</bdi> و <bdi dir="ltr">P<sub>2</sub>(6, −4, −2)</bdi>.',
+    q: 'Find the midpoint of the segment joining <bdi dir="ltr">P<sub>1</sub>(−4, 8, 6)</bdi> and <bdi dir="ltr">P<sub>2</sub>(6, −4, −2)</bdi>.',
     steps: [
       '<span class="math" dir="ltr">midPoint = ( (−4+6)/2 , (8+(−4))/2 , (6+(−2))/2 )</span>',
     ],
@@ -106,7 +105,7 @@ const COORD_EXAMPLES = [
   },
   {
     title: 'Section 1 — سؤال 3 (ب)',
-    q: 'أوجد نقطة المنتصف للقطعة الواصلة بين <bdi dir="ltr">P<sub>1</sub>(5, −9, 7)</bdi> و <bdi dir="ltr">P<sub>2</sub>(1, 5, −9)</bdi>.',
+    q: 'Find the midpoint of the segment joining <bdi dir="ltr">P<sub>1</sub>(5, −9, 7)</bdi> and <bdi dir="ltr">P<sub>2</sub>(1, 5, −9)</bdi>.',
     steps: [
       '<span class="math" dir="ltr">midPoint = ( (5+1)/2 , (−9+5)/2 , (7+(−9))/2 )</span>',
     ],
@@ -115,7 +114,7 @@ const COORD_EXAMPLES = [
   },
   {
     title: 'Sheet — نقطة المنتصف',
-    q: 'أوجد نقطة المنتصف بين <bdi dir="ltr">A(−1, −3, −5)</bdi> و <bdi dir="ltr">B(7, 9, −11)</bdi>.',
+    q: 'Find the midpoint between <bdi dir="ltr">A(−1, −3, −5)</bdi> and <bdi dir="ltr">B(7, 9, −11)</bdi>.',
     steps: [
       '<span class="math" dir="ltr">midPoint = ( (−1+7)/2 , (−3+9)/2 , (−5+(−11))/2 )</span>',
     ],
@@ -124,7 +123,7 @@ const COORD_EXAMPLES = [
   },
   {
     title: 'Sheet — نقطة المنتصف',
-    q: 'أوجد نقطة المنتصف بين <bdi dir="ltr">C(−2, −4, 8)</bdi> و <bdi dir="ltr">D(−4, 8, 12)</bdi>.',
+    q: 'Find the midpoint between <bdi dir="ltr">C(−2, −4, 8)</bdi> and <bdi dir="ltr">D(−4, 8, 12)</bdi>.',
     steps: [
       '<span class="math" dir="ltr">midPoint = ( (−2+(−4))/2 , (−4+8)/2 , (8+12)/2 )</span>',
     ],
@@ -133,7 +132,7 @@ const COORD_EXAMPLES = [
   },
   {
     title: 'Assignment — واجب الكراسة (بحلّه)',
-    q: 'أوجد إحداثيات النقطة التي تقسّم المسافة بين <bdi dir="ltr">P<sub>1</sub>(x<sub>1</sub>, y<sub>1</sub>, z<sub>1</sub>)</bdi> و <bdi dir="ltr">P<sub>2</sub>(x<sub>2</sub>, y<sub>2</sub>, z<sub>2</sub>)</bdi> بنسبة <bdi dir="ltr">m : n</bdi> من جهة P<sub>1</sub>.',
+    q: 'Find the coordinates of the point which divides the segment joining <bdi dir="ltr">P<sub>1</sub>(x<sub>1</sub>, y<sub>1</sub>, z<sub>1</sub>)</bdi> and <bdi dir="ltr">P<sub>2</sub>(x<sub>2</sub>, y<sub>2</sub>, z<sub>2</sub>)</bdi> in the ratio <bdi dir="ltr">m : n</bdi> from P<sub>1</sub>.',
     steps: [
       'النقطة أقرب للنقطة الأثقل وزنًا في المتوسط المرجّح: نضرب إحداثيات P<sub>2</sub> في m وإحداثيات P<sub>1</sub> في n (أوزان متعاكسة)، ونقسم على m + n:',
       '<span class="math" dir="ltr">P = ( (m·x<sub>2</sub> + n·x<sub>1</sub>)/(m+n) , (m·y<sub>2</sub> + n·y<sub>1</sub>)/(m+n) , (m·z<sub>2</sub> + n·z<sub>1</sub>)/(m+n) )</span>',
@@ -220,10 +219,9 @@ function initCoords() {
     card.className = 'example-card';
     card.innerHTML = `
       <h3>${ex.title}</h3>
-      <p class="q">${ex.q}</p>
+      <p class="q" dir="ltr">${ex.q}</p>
       <ol class="solution-steps">${ex.steps.map(s => `<li>${s}</li>`).join('')}</ol>
       <div class="example-answer"><strong>الإجابة:</strong> ${ex.answer}</div>
-      ${ex.flag ? `<div class="note-flag">⚠️ تنبيه من الكراسة: ${ex.flag}</div>` : ''}
       ${ex.scene ? '<button type="button" class="primary-button try-btn">جرّبها في الرسم</button>' : ''}`;
     if (ex.scene) {
       card.querySelector('.try-btn').addEventListener('click', () => {
@@ -262,10 +260,9 @@ function renderExamples(listEl, examples, onTry) {
     card.className = 'example-card';
     card.innerHTML = `
       <h3>${ex.title}</h3>
-      <p class="q">${ex.q}</p>
+      <p class="q" dir="ltr">${ex.q}</p>
       <ol class="solution-steps">${ex.steps.map(s => `<li>${s}</li>`).join('')}</ol>
       <div class="example-answer"><strong>الإجابة:</strong> ${ex.answer}</div>
-      ${ex.flag ? `<div class="note-flag">⚠️ تنبيه من الكراسة: ${ex.flag}</div>` : ''}
       ${ex.scene ? '<button type="button" class="primary-button try-btn">جرّبها في الرسم</button>' : ''}`;
     if (ex.scene) card.querySelector('.try-btn').addEventListener('click', () => onTry(ex.scene));
     listEl.appendChild(card);
@@ -301,7 +298,7 @@ const signed = (coef, sym) => coef === 0 ? '' : ` ${coef > 0 ? '+' : '−'} ${fm
 const SPHERE_EXAMPLES = [
   {
     title: 'مثال — من المحاضرة (Lec 1)',
-    q: 'أوجد معادلة الكرة التي مركزها <bdi dir="ltr">(−1, 0, 2)</bdi> ونصف قطرها <bdi dir="ltr">r = 5</bdi>.',
+    q: 'Find the equation of the sphere whose center is <bdi dir="ltr">(−1, 0, 2)</bdi> and whose radius is <bdi dir="ltr">r = 5</bdi>.',
     steps: [
       'نعوّض في الصورة القياسية <span class="math" dir="ltr">(x−a)² + (y−b)² + (z−c)² = r²</span> بالمركز <bdi dir="ltr">(a, b, c) = (−1, 0, 2)</bdi> و <bdi dir="ltr">r² = 25</bdi>:',
       '<span class="math" dir="ltr">(x+1)² + (y−0)² + (z−2)² = 25</span>',
@@ -311,7 +308,7 @@ const SPHERE_EXAMPLES = [
   },
   {
     title: 'مثال 1 — الصورة العامة (Lec 2)',
-    q: 'أوجد مركز ونصف قطر الكرة: <bdi dir="ltr">x² + y² + z² + 3x − 4z + 1 = 0</bdi>',
+    q: 'Find the center and the radius of the sphere: <bdi dir="ltr">x² + y² + z² + 3x − 4z + 1 = 0</bdi>',
     steps: [
       'المعادلة تحقق شرطي الكرة: معاملات x² وy² وz² متساوية (1)، ولا توجد حدود xy أو yz أو xz.',
       'نقارن بالصورة العامة <span class="math" dir="ltr">x² + y² + z² + 2gx + 2fy + 2kz + d = 0</span>: إذن <span class="math" dir="ltr">2g = 3 → g = 3/2</span>، و <span class="math" dir="ltr">f = 0</span>، و <span class="math" dir="ltr">2k = −4 → k = −2</span>، و <span class="math" dir="ltr">d = 1</span>.',
@@ -323,7 +320,7 @@ const SPHERE_EXAMPLES = [
   },
   {
     title: 'مثال 2 — كرة تمر بنقطة (Lec 2)',
-    q: 'كرة مركزها <bdi dir="ltr">(3, 8, 1)</bdi> وتمر بالنقطة <bdi dir="ltr">(4, 3, −1)</bdi>. ما معادلتها؟',
+    q: 'A sphere has center <bdi dir="ltr">(3, 8, 1)</bdi> and passes through the point <bdi dir="ltr">(4, 3, −1)</bdi>. Find its equation.',
     steps: [
       'نصف القطر هو المسافة بين المركز والنقطة:',
       '<span class="math" dir="ltr">r = √[(4−3)² + (3−8)² + (−1−1)²] = √[1 + 25 + 4] = √30</span>',
@@ -334,7 +331,7 @@ const SPHERE_EXAMPLES = [
   },
   {
     title: 'Section 2 — سؤال 1 (قطر معلوم الطرفين)',
-    q: 'أوجد معادلة الكرة التي قطرها القطعة الواصلة بين <bdi dir="ltr">P<sub>1</sub>(−2, 3, −1)</bdi> و <bdi dir="ltr">P<sub>2</sub>(1, 4, −2)</bdi>.',
+    q: 'Find the equation of the sphere for which the segment joining <bdi dir="ltr">P<sub>1</sub>(−2, 3, −1)</bdi> and <bdi dir="ltr">P<sub>2</sub>(1, 4, −2)</bdi> is a diameter.',
     steps: [
       'المركز هو نقطة منتصف القطر:',
       '<span class="math" dir="ltr">Center = ( (−2+1)/2 , (3+4)/2 , (−1−2)/2 ) = (−1/2, 3.5, −1.5)</span>',
@@ -343,12 +340,11 @@ const SPHERE_EXAMPLES = [
       'نعوّض في الصورة القياسية مع <span class="math" dir="ltr">r² = 11/4</span>:',
     ],
     answer: '<bdi dir="ltr">(x + 1/2)² + (y − 3.5)² + (z + 1.5)² = 11/4</bdi>',
-    flag: 'في الكراسة المركز مكتوب (1/2, 3.5, −1.5) بإشارة موجبة، والصح −1/2 لأن (−2+1)/2 = −1/2 — وهو ما استُخدم فعلًا في حساب r. وكُتب r = √11/4 والصح √11/2.',
     scene: { c: [-0.5, 3.5, -1.5], r: 1.66 },
   },
   {
     title: 'Section 2 — سؤال 2 (قطر معلوم الطرفين)',
-    q: 'أوجد معادلة الكرة التي قطرها القطعة الواصلة بين <bdi dir="ltr">(4, 8, −6)</bdi> و <bdi dir="ltr">(2, −2, 4)</bdi>.',
+    q: 'Find the equation of the sphere with diameter the segment joining <bdi dir="ltr">(4, 8, −6)</bdi> and <bdi dir="ltr">(2, −2, 4)</bdi>.',
     steps: [
       'المركز هو نقطة المنتصف:',
       '<span class="math" dir="ltr">Center = ( (4+2)/2 , (8−2)/2 , (−6+4)/2 ) = (3, 3, −1)</span>',
@@ -356,12 +352,11 @@ const SPHERE_EXAMPLES = [
       '<span class="math" dir="ltr">r = √[(3−2)² + (3+2)² + (−1−4)²] = √[1 + 25 + 25] = √51</span>',
     ],
     answer: '<bdi dir="ltr">(x−3)² + (y−3)² + (z+1)² = 51</bdi>',
-    flag: 'في الكراسة سطر حساب r مكتوب ناتجه √15، والصح √51 (1 + 25 + 25 = 51) — والمعادلة النهائية في الكراسة مكتوبة بـ 51 فعلًا.',
     scene: { c: [3, 3, -1], r: 7.14 },
   },
   {
     title: 'Section 2 — سؤال 3 (هل هي كرة؟)',
-    q: 'حدّد إن كانت المعادلة تمثل كرة، وإن كانت كذلك أوجد المركز ونصف القطر: <bdi dir="ltr">x² + y² + z² + 8x − 10z + 5 = 0</bdi>',
+    q: 'State whether or not the following equation is an equation of a sphere; if it is, give the center and the radius: <bdi dir="ltr">x² + y² + z² + 8x − 10z + 5 = 0</bdi>',
     steps: [
       'نجمّع حدود كل متغير وننقل الحد المطلق:',
       '<span class="math" dir="ltr">(x² + 8x) + y² + (z² − 10z) = −5</span>',
@@ -374,7 +369,7 @@ const SPHERE_EXAMPLES = [
   },
   {
     title: 'Section 2 — سؤال 4 (هل هي كرة؟)',
-    q: 'حدّد إن كانت المعادلة تمثل كرة: <bdi dir="ltr">x² + y² + z² + 2x + 14y − 10z + 94 = 0</bdi>',
+    q: 'State whether or not the following equation is an equation of a sphere: <bdi dir="ltr">x² + y² + z² + 2x + 14y − 10z + 94 = 0</bdi>',
     steps: [
       'نجمّع وننقل الحد المطلق:',
       '<span class="math" dir="ltr">(x² + 2x) + (y² + 14y) + (z² − 10z) = −94</span>',
@@ -387,7 +382,7 @@ const SPHERE_EXAMPLES = [
   },
   {
     title: 'سؤال تفسيري — ما النقاط التي تحقق؟ (Lec 2)',
-    q: 'ما النقاط التي تحقق المعادلتين معًا: <bdi dir="ltr">x² + y² = 1</bdi> و <bdi dir="ltr">z = 3</bdi>؟',
+    q: 'Describe the set of points which satisfy both <bdi dir="ltr">x² + y² = 1</bdi> and <bdi dir="ltr">z = 3</bdi>.',
     steps: [
       '<span class="math" dir="ltr">x² + y² = 1</span> في المستوى هي دائرة الوحدة: مركزها الأصل ونصف قطرها 1.',
       '<span class="math" dir="ltr">z = 3</span> مستوى يوازي المستوى xy ويبعد عنه 3 وحدات.',
@@ -471,7 +466,7 @@ document.querySelectorAll('[data-workspace="sphere"]').forEach(b => b.addEventLi
 const VECTOR_EXAMPLES = [
   {
     title: 'مثال 1 — عمليات على المتجهات (Lec 2)',
-    q: 'إذا كان <bdi dir="ltr">u(−1, 3, 1)</bdi> و <bdi dir="ltr">v(4, 7, 0)</bdi>، أوجد: <bdi dir="ltr">2u + 3v</bdi> و <bdi dir="ltr">u − v</bdi> و <bdi dir="ltr">|½u|</bdi>.',
+    q: 'If <bdi dir="ltr">u(−1, 3, 1)</bdi> and <bdi dir="ltr">v(4, 7, 0)</bdi>, find <bdi dir="ltr">2u + 3v</bdi>, <bdi dir="ltr">u − v</bdi>, and <bdi dir="ltr">|½u|</bdi>.',
     steps: [
       '<span class="math" dir="ltr">2u + 3v = (−2, 6, 2) + (12, 21, 0) = (10, 27, 2)</span>',
       '<span class="math" dir="ltr">u − v = (−1, 3, 1) − (4, 7, 0) = (−5, −4, 1)</span>',
@@ -482,7 +477,7 @@ const VECTOR_EXAMPLES = [
   },
   {
     title: 'مثال — الكتابة كتركيب خطي (Lec 2)',
-    q: 'اكتب المتجه <bdi dir="ltr">x = (−1, 2, 4)</bdi> على صورة تركيب خطي من متجهات الوحدة i و j و k.',
+    q: 'Write the vector <bdi dir="ltr">x = (−1, 2, 4)</bdi> as a linear combination of the unit vectors i, j, and k.',
     steps: [
       'أي متجه <span class="math" dir="ltr">(U<sub>1</sub>, U<sub>2</sub>, U<sub>3</sub>)</span> يُكتب: المركبة الأولى × i + الثانية × j + الثالثة × k:',
       '<span class="math" dir="ltr">x = −1·i + 2·j + 4·k</span>',
@@ -492,19 +487,18 @@ const VECTOR_EXAMPLES = [
   },
   {
     title: 'مثال 2 — متجه الوحدة (Lec 2)',
-    q: 'للمتجه <bdi dir="ltr">v = (−1, 2, 3)</bdi>: هل هو متجه وحدة؟ وإن لم يكن، أوجد متجه الوحدة في اتجاهه.',
+    q: 'For the vector <bdi dir="ltr">v = (−1, 2, 3)</bdi>: is v a unit vector? If not, find the unit vector in the direction of v.',
     steps: [
       'نحسب طوله: <span class="math" dir="ltr">|v| = √(1 + 4 + 9) = √14 ≠ 1</span>، فليس متجه وحدة.',
       'نقسم المتجه على طوله: <span class="math" dir="ltr">e = v/|v| = (−1/√14, 2/√14, 3/√14)</span>',
       'نتحقق: <span class="math" dir="ltr">|e| = √[(1 + 4 + 9)/14] = √(14/14) = 1</span> ✓',
     ],
     answer: 'متجه الوحدة هو <bdi dir="ltr">e = (−1/√14, 2/√14, 3/√14)</bdi>.',
-    flag: 'في الكراسة خطوة التحقق من |e| مكتوبة بحدود غير مربّعة داخل الجذر؛ الصواب تربيع كل مركبة كما هو معروض هنا، والناتج النهائي 1 صحيح.',
     scene: { a: [-1, 2, 3], b: [0, 0, 0] },
   },
   {
     title: 'مثال 3 — متجه بين نقطتين (Lec 2)',
-    q: 'متجه يصل بين <bdi dir="ltr">P(−3, 4, 1)</bdi> و <bdi dir="ltr">Q(−5, 2, 2)</bdi>. أوجد مركباته وطوله.',
+    q: 'A vector joins <bdi dir="ltr">P(−3, 4, 1)</bdi> to <bdi dir="ltr">Q(−5, 2, 2)</bdi>. Find its components and its length.',
     steps: [
       'المركبات = النهاية − البداية:',
       '<span class="math" dir="ltr">PQ→ = Q − P = (−5, 2, 2) − (−3, 4, 1) = (−2, −2, 1)</span>',
@@ -515,7 +509,7 @@ const VECTOR_EXAMPLES = [
   },
   {
     title: 'إثبات — تعامد i و j و k (Lec 2)',
-    q: 'أثبت أن متجهات الوحدة <bdi dir="ltr">i(1,0,0)</bdi> و <bdi dir="ltr">j(0,1,0)</bdi> و <bdi dir="ltr">k(0,0,1)</bdi> متعامدة مثنى مثنى.',
+    q: 'Prove that the unit vectors <bdi dir="ltr">i(1, 0, 0)</bdi>, <bdi dir="ltr">j(0, 1, 0)</bdi>, and <bdi dir="ltr">k(0, 0, 1)</bdi> are mutually orthogonal.',
     steps: [
       'المتجهان متعامدان إذا كان ضربهما القياسي صفرًا:',
       '<span class="math" dir="ltr">i · j = (1)(0) + (0)(1) + (0)(0) = 0</span> ⟹ <span class="math" dir="ltr">i ⊥ j</span>',
@@ -523,16 +517,15 @@ const VECTOR_EXAMPLES = [
       'وكذلك <span class="math" dir="ltr">i · i = j · j = k · k = 1</span> لأن طول كل منها 1.',
     ],
     answer: 'الثلاثة متعامدة مثنى مثنى، وهي أساس الفراغ كله.',
-    flag: 'في الكراسة ناتج الضرب القياسي مكتوب وسيطًا على صورة المتجه (0,0,0)؛ الضرب القياسي ناتجه عدد، فيُكتب 0 مباشرة.',
   },
   {
     title: 'مثال — العمودي على مستوى ومعادلته (Lec 3)',
-    q: 'أوجد المتجه العمودي على مستوى النقاط <bdi dir="ltr">P(1, −1, 0)</bdi> و <bdi dir="ltr">Q(2, 1, −1)</bdi> و <bdi dir="ltr">R(−1, 1, 2)</bdi>، ثم أوجد معادلة المستوى.',
+    q: 'Find the vector perpendicular to the plane of <bdi dir="ltr">P(1, −1, 0)</bdi>, <bdi dir="ltr">Q(2, 1, −1)</bdi>, and <bdi dir="ltr">R(−1, 1, 2)</bdi>, and find the equation of the plane.',
     steps: [
       'نوجد متجهين في المستوى:',
       '<span class="math" dir="ltr">PQ→ = Q − P = (1, 2, −1)</span> ، <span class="math" dir="ltr">PR→ = R − P = (−2, 2, 2)</span>',
       'ضربهما الاتجاهي عمودي على المستوى:',
-      '<span class="math" dir="ltr">PQ→ × PR→ = | i&nbsp; j&nbsp; k ; 1&nbsp; 2&nbsp; −1 ; −2&nbsp; 2&nbsp; 2 | = (6, 0, 6)</span>',
+      '<span class="math" dir="ltr">PQ→ × PR→ = <span class="det"><i>i</i><i>j</i><i>k</i><i>1</i><i>2</i><i>−1</i><i>−2</i><i>2</i><i>2</i></span> = (6, 0, 6)</span>',
       'لمعادلة المستوى: نقطة عامة M(x, y, z)، والمتجه PM→ = (x−1, y+1, z) عمودي على n = (6, 0, 6)، فيكون ضربهما القياسي صفرًا:',
       '<span class="math" dir="ltr">6(x − 1) + 0(y + 1) + 6z = 0 ⟹ 6x + 6z = 6</span>',
       'ومساحة المثلث PQR = نصف طول الضرب الاتجاهي: <span class="math" dir="ltr">½ |(6,0,6)| = ½ √72 = 3√2</span>.',
@@ -542,7 +535,7 @@ const VECTOR_EXAMPLES = [
   },
   {
     title: 'مثال — الضرب الثلاثي والارتباط الخطي (Lec 3)',
-    q: 'أثبت أن المتجهات <bdi dir="ltr">u(1, 4, −7)</bdi> و <bdi dir="ltr">v(2, −1, 4)</bdi> و <bdi dir="ltr">c(0, −9, 18)</bdi> مرتبطة خطيًا.',
+    q: 'Prove that the vectors <bdi dir="ltr">u(1, 4, −7)</bdi>, <bdi dir="ltr">v(2, −1, 4)</bdi>, and <bdi dir="ltr">c(0, −9, 18)</bdi> are linearly dependent.',
     steps: [
       'نحسب الضرب الثلاثي القياسي كمحدد:',
       '<span class="math" dir="ltr">u · (v × c) = | 1&nbsp; 4&nbsp; −7 ; 2&nbsp; −1&nbsp; 4 ; 0&nbsp; −9&nbsp; 18 | = 18 − 144 + 126 = 0</span>',
@@ -608,7 +601,7 @@ document.querySelectorAll('[data-workspace="vectors"]').forEach(b => b.addEventL
 /* بطاقة إضافية لموضوع المتجهات: الارتباط الخطي (صفحة 30) */
 VECTOR_EXAMPLES.push({
   title: 'الارتباط الخطي — i و j مستقلان (Lec 5)',
-  q: 'هل المتجهان <bdi dir="ltr">i(1, 0)</bdi> و <bdi dir="ltr">j(0, 1)</bdi> مرتبطان خطيًا؟',
+  q: 'Are the vectors <bdi dir="ltr">i(1, 0)</bdi> and <bdi dir="ltr">j(0, 1)</bdi> linearly dependent?',
   steps: [
     'متجهان مرتبطان خطيًا إذا وفقط إذا كان أحدهما مضاعفًا للآخر: <span class="math" dir="ltr">A ∥ B ⟺ A = cB</span>، أي توجد أعداد (أحدهما على الأقل غير صفري) تجعل التركيب الخطي صفرًا.',
     'نفرض العكس: <span class="math" dir="ltr">i = c·j</span> أي <span class="math" dir="ltr">(1, 0) = c(0, 1) = (0, c)</span>',
@@ -623,7 +616,7 @@ VECTOR_EXAMPLES.push({
 const LINE_EXAMPLES = [
   {
     title: 'Section 3 — مثال 1 (أ)',
-    q: 'أوجد أعداد الاتجاه وجيوب تمام الاتجاه للخط المار بالنقطتين <bdi dir="ltr">P<sub>1</sub>(0, 0, 0)</bdi> و <bdi dir="ltr">P<sub>2</sub>(2, −2, 2)</bdi> باتجاه من P<sub>1</sub> إلى P<sub>2</sub>.',
+    q: 'Find a set of direction numbers and a set of direction cosines for the line through the two given points, directed from P<sub>1</sub> to P<sub>2</sub>: <bdi dir="ltr">P<sub>1</sub>(0, 0, 0)</bdi>, <bdi dir="ltr">P<sub>2</sub>(2, −2, 2)</bdi>.',
     steps: [
       'أعداد الاتجاه = النهاية − البداية: <span class="math" dir="ltr">(a, b, c) = (2 − 0, −2 − 0, 2 − 0) = (2, −2, 2)</span>',
       '<span class="math" dir="ltr">r = √(a² + b² + c²) = √(4 + 4 + 4) = √12 = 2√3</span>',
@@ -635,19 +628,18 @@ const LINE_EXAMPLES = [
   },
   {
     title: 'Section 3 — مثال 1 (ب)',
-    q: 'أوجد أعداد الاتجاه وجيوب تمام الاتجاه للخط المار بالنقطتين <bdi dir="ltr">P<sub>1</sub>(1, 2, 3)</bdi> و <bdi dir="ltr">P<sub>2</sub>(3, 0, 5)</bdi>.',
+    q: 'Find a set of direction numbers and a set of direction cosines for the line through the two given points, directed from P<sub>1</sub> to P<sub>2</sub>: <bdi dir="ltr">P<sub>1</sub>(1, 2, 3)</bdi>, <bdi dir="ltr">P<sub>2</sub>(3, 0, 5)</bdi>.',
     steps: [
       '<span class="math" dir="ltr">(a, b, c) = (3 − 1, 0 − 2, 5 − 3) = (2, −2, 2)</span> — نفس اتجاه المثال السابق رغم اختلاف النقطتين.',
       '<span class="math" dir="ltr">r = √12 = 2√3</span>',
       '<span class="math" dir="ltr">(l, m, n) = (2/(2√3), −2/(2√3), 2/(2√3))</span>',
     ],
     answer: 'جيوب التمام <bdi dir="ltr">(1/√3, −1/√3, 1/√3)</bdi> — الخط موازٍ لخط المثال (أ) لأنه له نفس الاتجاه.',
-    flag: 'في الكراسة قيمة r الوسيطة مكتوبة 3√2، والصح 2√3 لأن √12 = 2√3؛ وجيوب التمام النهائية المكتوبة صحيحة.',
     scene: { p1: [1, 2, 3], p2: [3, 0, 5] },
   },
   {
     title: 'Section 3 — مثال 1 (ج) — Sheet بحلّه',
-    q: 'أوجد أعداد الاتجاه وجيوب تمام الاتجاه للخط المار بالنقطتين <bdi dir="ltr">P<sub>1</sub>(4, 2, −1)</bdi> و <bdi dir="ltr">P<sub>2</sub>(5, −1, 1)</bdi>. (سؤال Sheet في الكراسة بدون حل — الحل هنا.)',
+    q: 'Find a set of direction numbers and a set of direction cosines for the line through the two given points, directed from P<sub>1</sub> to P<sub>2</sub>: <bdi dir="ltr">P<sub>1</sub>(4, 2, −1)</bdi>, <bdi dir="ltr">P<sub>2</sub>(5, −1, 1)</bdi>.',
     steps: [
       '<span class="math" dir="ltr">(a, b, c) = (5 − 4, −1 − 2, 1 − (−1)) = (1, −3, 2)</span>',
       '<span class="math" dir="ltr">r = √(1 + 9 + 4) = √14</span>',
@@ -659,7 +651,7 @@ const LINE_EXAMPLES = [
   },
   {
     title: 'مثال 2 — زوايا الاتجاه (Section 3)',
-    q: 'أوجد اتجاه وزوايا اتجاه الخط المار بـ <bdi dir="ltr">P<sub>1</sub>(1, 0, 1)</bdi> و <bdi dir="ltr">P<sub>2</sub>(3, 2√2, −1)</bdi> من P<sub>1</sub> إلى P<sub>2</sub>.',
+    q: 'Find the direction and the direction angles of the line L through <bdi dir="ltr">P<sub>1</sub>(1, 0, 1)</bdi> and <bdi dir="ltr">P<sub>2</sub>(3, 2√2, −1)</bdi>, directed from P<sub>1</sub> toward P<sub>2</sub>.',
     steps: [
       'أعداد الاتجاه: <span class="math" dir="ltr">(a, b, c) = (3 − 1, 2√2 − 0, −1 − 1) = (2, 2√2, −2)</span>',
       '<span class="math" dir="ltr">r = √(4 + 8 + 4) = √16 = 4</span>',
@@ -672,7 +664,7 @@ const LINE_EXAMPLES = [
   },
   {
     title: 'مثال 3 (أ) — إثبات التوازي (Section 3)',
-    q: 'أثبت أن الخط المحدد بالنقطتين <bdi dir="ltr">P<sub>1</sub>(3, −4, −2)</bdi> و <bdi dir="ltr">P<sub>2</sub>(1, −1, 4)</bdi> موازٍ للخط المحدد بـ <bdi dir="ltr">P<sub>3</sub>(5, −1, 4)</bdi> و <bdi dir="ltr">P<sub>4</sub>(3, 2, 10)</bdi>.',
+    q: 'Show that the line determined by <bdi dir="ltr">P<sub>1</sub>(3, −4, −2)</bdi> and <bdi dir="ltr">P<sub>2</sub>(1, −1, 4)</bdi> is parallel to the line determined by <bdi dir="ltr">P<sub>3</sub>(5, −1, 4)</bdi> and <bdi dir="ltr">P<sub>4</sub>(3, 2, 10)</bdi>.',
     steps: [
       'اتجاه الأول: <span class="math" dir="ltr">P<sub>1</sub>P<sub>2</sub> = (1 − 3, −1 + 4, 4 + 2) = (−2, 3, 6)</span>',
       'اتجاه الثاني: <span class="math" dir="ltr">P<sub>3</sub>P<sub>4</sub> = (3 − 5, 2 + 1, 10 − 4) = (−2, 3, 6)</span>',
@@ -683,7 +675,7 @@ const LINE_EXAMPLES = [
   },
   {
     title: 'مثال 3 (ب) — إثبات التوازي (Section 3)',
-    q: 'أثبت توازي الخطين المحددين بـ <bdi dir="ltr">P<sub>1</sub>(0, 1, 8)</bdi>، <bdi dir="ltr">P<sub>2</sub>(4, 5, 0)</bdi> و <bdi dir="ltr">P<sub>3</sub>(1, 3, −3)</bdi>، <bdi dir="ltr">P<sub>4</sub>(0, 2, −1)</bdi>.',
+    q: 'Show that the lines determined by <bdi dir="ltr">P<sub>1</sub>(0, 1, 8)</bdi>, <bdi dir="ltr">P<sub>2</sub>(4, 5, 0)</bdi> and <bdi dir="ltr">P<sub>3</sub>(1, 3, −3)</bdi>, <bdi dir="ltr">P<sub>4</sub>(0, 2, −1)</bdi> are parallel.',
     steps: [
       'اتجاه الأول: <span class="math" dir="ltr">(4 − 0, 5 − 1, 0 − 8) = (4, 4, −8)</span>',
       'اتجاه الثاني: <span class="math" dir="ltr">(0 − 1, 2 − 3, −1 + 3) = (−1, −1, 2)</span>',
@@ -694,7 +686,7 @@ const LINE_EXAMPLES = [
   },
   {
     title: 'Sheet — ثلاث نقاط على استقامة واحدة',
-    q: 'أثبت أن النقاط <bdi dir="ltr">P<sub>1</sub>(−1, 5, −1)</bdi> و <bdi dir="ltr">P<sub>2</sub>(1, 2, 5)</bdi> و <bdi dir="ltr">P<sub>3</sub>(3, −1, 11)</bdi> على استقامة واحدة، بطريقتين: المسافات وأعداد الاتجاه.',
+    q: 'Show that the three points <bdi dir="ltr">P<sub>1</sub>(−1, 5, −1)</bdi>, <bdi dir="ltr">P<sub>2</sub>(1, 2, 5)</bdi>, and <bdi dir="ltr">P<sub>3</sub>(3, −1, 11)</bdi> are collinear, using (1) distances and (2) direction numbers.',
     steps: [
       '<strong>بالطريقة الأولى (المسافات):</strong>',
       '<span class="math" dir="ltr">P<sub>1</sub>P<sub>2</sub> = √[(2)² + (−3)² + (6)²] = √49 = 7</span>',
@@ -704,7 +696,6 @@ const LINE_EXAMPLES = [
       '<strong>بالطريقة الثانية (أعداد الاتجاه):</strong> اتجاه P<sub>1</sub>P<sub>2</sub> هو (2, −3, 6) واتجاه P<sub>2</sub>P<sub>3</sub> هو (2, −3, 6) — اتجاه واحد لخطين يشتركان في P<sub>2</sub>، إذن هو خط واحد.',
     ],
     answer: 'النقاط الثلاث على استقامة واحدة.',
-    flag: 'في الكراسة إحداثيا y للنقطتين P₂ و P₃ مكتوبان (−2 و 1) بدل (2 و −1)؛ وبالقيم المكتوبة حرفيًا لا تكون النقاط على استقامة واحدة. حسابات الكراسة نفسها (7 و 7 و 14) تتحقق بالقيم المعروضة هنا، فغالبًا خطأ نقل في إشارة y.',
     scene: { p1: [-1, 5, -1], p2: [1, 2, 5] },
   },
 ];
@@ -774,31 +765,29 @@ document.querySelectorAll('[data-workspace="line"]').forEach(b => b.addEventList
 const SYSTEMS_EXAMPLES = [
   {
     title: 'مثال 1 — كارتيزي إلى أسطواني (Lec 4)',
-    q: 'أوجد الإحداثيات الأسطوانية للنقطة <bdi dir="ltr">(3, −3, −7)</bdi>.',
+    q: 'Find the cylindrical coordinates of the point <bdi dir="ltr">(3, −3, −7)</bdi>.',
     steps: [
       '<span class="math" dir="ltr">r² = x² + y² = 9 + 9 = 18 ⟹ r = √18 = 3√2</span>',
       '<span class="math" dir="ltr">tan θ = y/x = −3/3 = −1</span>',
       'النقطة في المستوى xy تقع في الربع الرابع (x موجب و y سالب)، إذن <span class="math" dir="ltr">θ = −45°</span> (أو 315°)، والارتفاع z = −7 كما هو.',
     ],
     answer: 'الإحداثيات الأسطوانية: <bdi dir="ltr">(3√2, −45°, −7)</bdi>.',
-    flag: 'في الكراسة مكتوب θ = 135°، لكن 135° في الربع الثاني (x سالب و y موجب)؛ بإحداثيات النقطة المعطاة الزاوية الصحيحة −45° أو 315°.',
     scene: { p: [3, -3, -7] },
   },
   {
     title: 'مثال 2 — أسطواني إلى كارتيزي (Lec 4)',
-    q: 'أوجد الإحداثيات الكارتيزية للنقطة التي إحداثياتها الأسطوانية <bdi dir="ltr">(2, 2π/3, 1)</bdi>.',
+    q: 'Find the Cartesian coordinates of the point whose cylindrical coordinates are <bdi dir="ltr">(2, 2π/3, 1)</bdi>.',
     steps: [
       '<span class="math" dir="ltr">r = 2</span> ، <span class="math" dir="ltr">θ = 2π/3 = 120°</span> ، <span class="math" dir="ltr">z = 1</span>',
       '<span class="math" dir="ltr">x = r cos θ = 2 cos 120° = 2 × (−1/2) = −1</span>',
       '<span class="math" dir="ltr">y = r sin θ = 2 sin 120° = 2 × (√3/2) = √3</span>',
     ],
     answer: 'الإحداثيات الكارتيزية: <bdi dir="ltr">(−1, √3, 1)</bdi>.',
-    flag: 'في الكراسة x مكتوبة 1، والصح −1 لأن cos 120° = −1/2.',
     scene: { p: [-1, 1.73, 1] },
   },
   {
     title: 'مثال 3 — وصف سطح بالأسطواني (Lec 4)',
-    q: 'صِف بالإحداثيات الأسطوانية السطح الذي معادلته الكارتيزية: <bdi dir="ltr">z² = x² − y²</bdi>',
+    q: 'Describe, using cylindrical coordinates, the surface whose Cartesian equation is <bdi dir="ltr">z² = x² − y²</bdi>.',
     steps: [
       'نعوّض <span class="math" dir="ltr">x = r cos θ</span> و <span class="math" dir="ltr">y = r sin θ</span>:',
       '<span class="math" dir="ltr">z² = r² cos²θ − r² sin²θ = r² (cos²θ − sin²θ)</span>',
@@ -808,7 +797,7 @@ const SYSTEMS_EXAMPLES = [
   },
   {
     title: 'مثال 1 — كروي إلى كارتيزي (Lec 5)',
-    q: 'النقطة <bdi dir="ltr">(2, π/4, π/3)</bdi> معطاة بالإحداثيات الكروية. أوجد إحداثياتها المستطيلة (الكارتيزية).',
+    q: 'The point <bdi dir="ltr">(2, π/4, π/3)</bdi> is given in spherical coordinates. Find its rectangular coordinates.',
     steps: [
       '<span class="math" dir="ltr">ρ = 2</span> ، <span class="math" dir="ltr">θ = π/4 = 45°</span> ، <span class="math" dir="ltr">φ = π/3 = 60°</span>',
       '<span class="math" dir="ltr">x = ρ sin φ cos θ = 2 × (√3/2) × (1/√2) = √(3/2)</span>',
@@ -820,19 +809,18 @@ const SYSTEMS_EXAMPLES = [
   },
   {
     title: 'مثال 2 — وصف أسطح كروية (Lec 5)',
-    q: 'صِف السطح المعطى بكل معادلة كروية: (أ) <bdi dir="ltr">φ = 5π/6</bdi> ، (ب) <bdi dir="ltr">ρ = 6</bdi>',
+    q: 'Describe the surface with each given spherical equation: (a) <bdi dir="ltr">φ = 5π/6</bdi>, (b) <bdi dir="ltr">ρ = 6</bdi>.',
     steps: [
       '(أ) φ ثابتة تعني أن كل النقاط تصنع نفس الزاوية مع محور z الموجب: نصف مخروط حول محور z، ونصف زاويته 5π/6 = 150°.',
       'ولأن 150° أكبر من 90°، فالمخروط مفتوح حول الاتجاه السالب لمحور z (النصف السفلي).',
       '(ب) ρ ثابتة تعني أن بُعد كل النقاط عن الأصل ثابت: كرة مركزها الأصل.',
     ],
     answer: '(أ) نصف مخروط سفلي نصف زاويته 150°، (ب) كرة نصف قطرها <bdi dir="ltr">6</bdi>.',
-    flag: 'في الكراسة وُصف مخروط φ = 5π/6 بأنه «علوي»، والصح سفلي لأن φ تُقاس من الاتجاه الموجب لمحور z وتجاوزت 90°.',
     scene: { p: [0, 0, 6] },
   },
   {
     title: 'مثال 3 — كرة بالإحداثيات الكروية (Lec 5)',
-    q: 'أوجد معادلة بالإحداثيات الكروية للكرة: <bdi dir="ltr">x² + y² + z² − 2az = 0</bdi> حيث <bdi dir="ltr">a &gt; 0</bdi>.',
+    q: 'Find an equation in spherical coordinates for the sphere <bdi dir="ltr">x² + y² + z² − 2az = 0</bdi>, where <bdi dir="ltr">a &gt; 0</bdi>.',
     steps: [
       'بإكمال المربع أولًا: <span class="math" dir="ltr">x² + y² + (z − a)² = a²</span> — كرة مركزها (0, 0, a) ونصف قطرها a، تمس المستوى xy عند الأصل.',
       'نعوّض <span class="math" dir="ltr">x² + y² + z² = ρ²</span> و <span class="math" dir="ltr">z = ρ cos φ</span> في المعادلة الأصلية:',
@@ -884,31 +872,29 @@ document.querySelectorAll('[data-workspace="systems"]').forEach(b => b.addEventL
 SYSTEMS_EXAMPLES.push(
   {
     title: 'Section 4 — مثال 1: كارتيزي إلى أسطواني',
-    q: 'أوجد الإحداثيات الأسطوانية للنقطة ذات الإحداثيات المستطيلة <bdi dir="ltr">(3, −3, −7)</bdi>.',
+    q: 'Find the cylindrical coordinates of the point with rectangular coordinates <bdi dir="ltr">(3, −3, −7)</bdi>.',
     steps: [
       '<span class="math" dir="ltr">r² = x² + y² = 9 + 9 = 18 ⟹ r = 3√2</span>',
       '<span class="math" dir="ltr">tan θ = y/x = −1</span>، والنقطة في الربع الرابع، إذن <span class="math" dir="ltr">θ = 2π − π/4 = 7π/4</span>',
       'الارتفاع z = −7 كما هو.',
     ],
     answer: 'الإحداثيات الأسطوانية: <bdi dir="ltr">(3√2, 7π/4, −7)</bdi>.',
-    flag: 'لاحظ: نفس النقطة ظهرت في Lec 4 مكتوبة θ = 135°، وهنا في Section 4 استُخدمت 7π/4 — وهي الصحيحة.',
     scene: { p: [3, -3, -7] },
   },
   {
     title: 'Section 4 — مثال 2: إلى الأسطواني والكروي معًا',
-    q: 'حوّل الإحداثيات المستطيلة <bdi dir="ltr">(−1, 1, √6)</bdi> إلى إحداثيات أسطوانية وكروية.',
+    q: 'Convert the rectangular coordinates <bdi dir="ltr">(−1, 1, √6)</bdi> to both cylindrical and spherical coordinates.',
     steps: [
       '<strong>أسطواني:</strong> <span class="math" dir="ltr">r = √(1 + 1) = √2</span>، و <span class="math" dir="ltr">tan θ = 1/(−1) = −1</span> والنقطة في الربع الثاني إذن <span class="math" dir="ltr">θ = π − π/4 = 3π/4</span>، و z = √6.',
       '<strong>كروي:</strong> <span class="math" dir="ltr">ρ = √(1 + 1 + 6) = √8 = 2√2</span>، و θ نفسها 3π/4.',
       '<span class="math" dir="ltr">tan φ = √(x² + y²)/z = √2/√6 = 1/√3 ⟹ φ = π/6</span>',
     ],
     answer: 'أسطواني: <bdi dir="ltr">(√2, 3π/4, √6)</bdi> — كروي: <bdi dir="ltr">(2√2, 3π/4, π/6)</bdi>.',
-    flag: 'في الكراسة في الجزء الكروي مكتوب tan θ = 1/(−1) = 1، والصح −1؛ لكن الزاوية النهائية 3π/4 صحيحة لأن النقطة في الربع الثاني.',
     scene: { p: [-1, 1, 2.45] },
   },
   {
     title: 'Section 4 — مثال 3: وصف سطح أسطواني',
-    q: 'صِف السطح المعطى بالمعادلة الأسطوانية: <bdi dir="ltr">r² + z² = 9</bdi>',
+    q: 'Describe the surface with the given cylindrical equation: <bdi dir="ltr">r² + z² = 9</bdi>.',
     steps: [
       'بما أن <span class="math" dir="ltr">r² = x² + y²</span>، نعوّض:',
       '<span class="math" dir="ltr">x² + y² + z² = 9</span>',
@@ -919,7 +905,7 @@ SYSTEMS_EXAMPLES.push(
   },
   {
     title: 'Sheet — تحويل كروي (بحلّه)',
-    q: 'حوّل الإحداثيات الكروية <bdi dir="ltr">(3, π/4, π/6)</bdi> إلى إحداثيات أسطوانية وكارتيزية. (سؤال Sheet في الكراسة بدون حل — الحل هنا.)',
+    q: 'Convert the spherical coordinates <bdi dir="ltr">(3, π/4, π/6)</bdi> to both cylindrical and Cartesian coordinates.',
     steps: [
       'هنا <span class="math" dir="ltr">ρ = 3</span> ، <span class="math" dir="ltr">θ = π/4</span> ، <span class="math" dir="ltr">φ = π/6</span>.',
       '<strong>كارتيزي:</strong> <span class="math" dir="ltr">x = ρ sin φ cos θ = 3 × (1/2) × (√2/2) = 3√2/4</span>، وبالمثل <span class="math" dir="ltr">y = 3√2/4</span>، و <span class="math" dir="ltr">z = ρ cos φ = 3 × (√3/2) = 3√3/2</span>.',
@@ -936,7 +922,7 @@ SYSTEMS_EXAMPLES.push(
 const LINEEQ_EXAMPLES = [
   {
     title: 'Quiz — خط يوازي متجهًا معلومًا',
-    q: 'أوجد المعادلات البارامترية للخط المار بالنقطة <bdi dir="ltr">(−2, 0, 4)</bdi> والموازي للمتجه <bdi dir="ltr">v = 2i + 4j − 2k</bdi> (وبقية الصور).',
+    q: 'Find the parametric equations for the line through <bdi dir="ltr">(−2, 0, 4)</bdi> parallel to <bdi dir="ltr">v = 2i + 4j − 2k</bdi> (and write the other two forms).',
     steps: [
       'الاتجاهية: <span class="math" dir="ltr">(x, y, z) = (−2, 0, 4) + t(2, 4, −2)</span>',
       'البارامترية: <span class="math" dir="ltr">x = −2 + 2t</span> ، <span class="math" dir="ltr">y = 4t</span> ، <span class="math" dir="ltr">z = 4 − 2t</span>',
@@ -948,7 +934,7 @@ const LINEEQ_EXAMPLES = [
   },
   {
     title: 'مثال 4 — خط يمر بنقطتين',
-    q: 'اكتب الصور الثلاث لمعادلة الخط المار بالنقطتين <bdi dir="ltr">A(2, −1, 3)</bdi> و <bdi dir="ltr">B(1, 4, −3)</bdi>.',
+    q: 'Write all three forms of the equation of the line that passes through the points <bdi dir="ltr">A(2, −1, 3)</bdi> and <bdi dir="ltr">B(1, 4, −3)</bdi>.',
     steps: [
       'الاتجاه هو الفرق بين النقطتين: <span class="math" dir="ltr">v = AB→ = B − A = (−1, 5, −6)</span>',
       'الاتجاهية (بنقطة البداية A): <span class="math" dir="ltr">(x, y, z) = (2, −1, 3) + t(−1, 5, −6)</span>',
@@ -961,7 +947,7 @@ const LINEEQ_EXAMPLES = [
   },
   {
     title: 'مثال 5.4 — خط يمر بنقطتين',
-    q: 'أوجد المعادلتين البارامترية والمتماثلة للخط المار بالنقطتين <bdi dir="ltr">A(2, 4, −3)</bdi> و <bdi dir="ltr">B(3, −1, 1)</bdi>.',
+    q: 'Find parametric and symmetric equations of the line that passes through the points <bdi dir="ltr">A(2, 4, −3)</bdi> and <bdi dir="ltr">B(3, −1, 1)</bdi>.',
     steps: [
       'لأي معادلة خط نحتاج أولًا: نقطة عليه + متجهًا موازيًا له.',
       '<span class="math" dir="ltr">v = AB→ = (3 − 2, −1 − 4, 1 + 3) = (1, −5, 4)</span>',
@@ -974,7 +960,7 @@ const LINEEQ_EXAMPLES = [
   },
   {
     title: 'مثال 3 — تقاطع الخط مع المستوى xy',
-    q: 'عند أي نقطة يتقاطع الخط <bdi dir="ltr">(x − 2)/1 = (y − 4)/(−5) = (z + 3)/4</bdi> مع المستوى xy؟',
+    q: 'At what point does the line <bdi dir="ltr">(x − 2)/1 = (y − 4)/(−5) = (z + 3)/4</bdi> intersect the xy-plane?',
     steps: [
       'معادلة المستوى xy هي <span class="math" dir="ltr">z = 0</span>، فنعوّض بها في نسبة z:',
       '<span class="math" dir="ltr">(0 + 3)/4 = 3/4</span> — إذن قيمة النسب الثلاث كلها عند التقاطع = 3/4 (وهي قيمة t).',
@@ -986,7 +972,7 @@ const LINEEQ_EXAMPLES = [
   },
   {
     title: 'مثال 5.3 — حركة طائرة هليكوبتر',
-    q: 'طائرة هليكوبتر تطير من مهبط عند نقطة الأصل مباشرة في اتجاه النقطة <bdi dir="ltr">(1, 1, 1)</bdi> بسرعة <bdi dir="ltr">60 ft/sec</bdi>. ما موقعها بعد <bdi dir="ltr">10 sec</bdi>؟',
+    q: 'A helicopter is to fly directly from a helipad at the origin in the direction of the point <bdi dir="ltr">(1, 1, 1)</bdi> at a speed of <bdi dir="ltr">60 ft/sec</bdi>. What is the position of the helicopter after <bdi dir="ltr">10 sec</bdi>?',
     steps: [
       'اتجاه الحركة <span class="math" dir="ltr">v = (1, 1, 1)</span>، ومتجه الوحدة في هذا الاتجاه:',
       '<span class="math" dir="ltr">v/|v| = (1, 1, 1)/√3 = (1/√3, 1/√3, 1/√3)</span>',
@@ -1067,7 +1053,7 @@ document.querySelectorAll('[data-workspace="lineeq"]').forEach(b => b.addEventLi
 const TWOLINES_EXAMPLES = [
   {
     title: 'مثال 5.5 — إثبات أن خطين متخالفان',
-    q: 'أثبت أن الخطين <bdi dir="ltr">L<sub>1</sub>: x = 1 + t ، y = −2 + 3t ، z = 4 − t</bdi> و <bdi dir="ltr">L<sub>2</sub>: x = 2s ، y = 3 + s ، z = −3 + 4s</bdi> متخالفان.',
+    q: 'Show that the lines <bdi dir="ltr">L<sub>1</sub>: x = 1 + t, y = −2 + 3t, z = 4 − t</bdi> and <bdi dir="ltr">L<sub>2</sub>: x = 2s, y = 3 + s, z = −3 + 4s</bdi> are skew lines.',
     steps: [
       'L<sub>1</sub> يمر بـ (1, −2, 4) في اتجاه v<sub>1</sub> = (1, 3, −1)، و L<sub>2</sub> يمر بـ (0, 3, −3) في اتجاه v<sub>2</sub> = (2, 1, 4).',
       '<strong>أولًا التوازي:</strong> النسب <span class="math" dir="ltr">1/2 ≠ 3/1 ≠ −1/4</span> غير متناسبة، إذن ليسا متوازيين.',
@@ -1080,11 +1066,11 @@ const TWOLINES_EXAMPLES = [
   },
   {
     title: 'مثال — مسافة نقطة عن خط مستقيم',
-    q: 'أوجد مسافة النقطة <bdi dir="ltr">S(1, 1, 5)</bdi> عن الخط <bdi dir="ltr">L: x = 1 + t ، y = 3 − t ، z = 2t</bdi>.',
+    q: 'Find the distance from the point <bdi dir="ltr">S(1, 1, 5)</bdi> to the line <bdi dir="ltr">L: x = 1 + t, y = 3 − t, z = 2t</bdi>.',
     steps: [
       'نقطة على الخط عند t = 0: <span class="math" dir="ltr">P(1, 3, 0)</span>، واتجاه الخط <span class="math" dir="ltr">v = (1, −1, 2)</span>.',
       '<span class="math" dir="ltr">PS→ = S − P = (0, −2, 5)</span>',
-      'الضرب الاتجاهي: <span class="math" dir="ltr">PS→ × v = | i j k ; 0 −2 5 ; 1 −1 2 | = (1, 5, 2)</span>',
+      'الضرب الاتجاهي: <span class="math" dir="ltr">PS→ × v = <span class="det"><i>i</i><i>j</i><i>k</i><i>0</i><i>−2</i><i>5</i><i>1</i><i>−1</i><i>2</i></span> = (1, 5, 2)</span>',
       '<span class="math" dir="ltr">|PS→ × v| = √(1 + 25 + 4) = √30</span> ، <span class="math" dir="ltr">|v| = √(1 + 1 + 4) = √6</span>',
       '<span class="math" dir="ltr">b = √30 / √6 = √5</span>',
       'الفكرة: |PS→ × v| = |PS→| |v| sin θ، و b = |PS→| sin θ هي المسافة العمودية نفسها.',
