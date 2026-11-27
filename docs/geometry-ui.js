@@ -1,6 +1,6 @@
 /* Geometry Lab — topic modules. Each workspace tab gets a scene + controls
    + the lecture's own questions with detailed solutions (قسم التطبيق). */
-import { Graph3D } from './graph3d.js';
+import { Graph3D } from './graph3d.js?v=2';
 
 const $ = (s, c = document) => c.querySelector(s);
 const fmt = n => {
