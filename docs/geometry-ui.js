@@ -1,6 +1,6 @@
 /* Geometry Lab — topic modules. Each workspace tab gets a scene + controls
    + the lecture's own questions with detailed solutions (قسم التطبيق). */
-import { Graph3D } from './graph3d.js?v=2';
+import { Graph3D } from './graph3d.js?v=3';
 
 const $ = (s, c = document) => c.querySelector(s);
 const fmt = n => {
@@ -220,7 +220,7 @@ function initCoords() {
     card.innerHTML = `
       <h3>${ex.title}</h3>
       <p class="q" dir="ltr">${ex.q}</p>
-      <ol class="solution-steps">${ex.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      <ol class="solution-steps">${ex.steps.map(stepLi).join('')}</ol>
       <div class="example-answer"><strong>الإجابة:</strong> ${ex.answer}</div>
       ${ex.scene ? '<button type="button" class="primary-button try-btn">جرّبها في الرسم</button>' : ''}`;
     if (ex.scene) {
@@ -254,6 +254,11 @@ function svgEl(name, attrs, parent) {
   if (parent) parent.appendChild(n);
   return n;
 }
+const stepLi = s => {
+  const t = s.trimStart();
+  return (t.startsWith('<span class="math"') || t.startsWith('<span class="det"'))
+    ? `<li class="eq">${s}</li>` : `<li>${s}</li>`;
+};
 function renderExamples(listEl, examples, onTry) {
   for (const ex of examples) {
     const card = document.createElement('article');
@@ -261,7 +266,7 @@ function renderExamples(listEl, examples, onTry) {
     card.innerHTML = `
       <h3>${ex.title}</h3>
       <p class="q" dir="ltr">${ex.q}</p>
-      <ol class="solution-steps">${ex.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      <ol class="solution-steps">${ex.steps.map(stepLi).join('')}</ol>
       <div class="example-answer"><strong>الإجابة:</strong> ${ex.answer}</div>
       ${ex.scene ? '<button type="button" class="primary-button try-btn">جرّبها في الرسم</button>' : ''}`;
     if (ex.scene) card.querySelector('.try-btn').addEventListener('click', () => onTry(ex.scene));

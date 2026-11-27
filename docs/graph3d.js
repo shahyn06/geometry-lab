@@ -1,8 +1,8 @@
 /* Geometry Lab — interactive 3D graph.
-   Orbit projection starting from the notebook view (Z up, Y right, X down-left).
-   Dragging the background orbits the camera around the scene (look around the
-   points); Shift+drag / right-drag / two-finger drag pans; wheel / pinch zooms;
-   points can be dragged in the floor plane; Z is set by slider or inputs. */
+   Fixed projection in the notebook view (Z up, Y right, X down-left): the scene
+   is auto-fitted and pinned to the center and never translates or rotates.
+   Only the points move (drag in the floor plane; Z by slider or inputs);
+   wheel / pinch / buttons zoom around the fixed center. */
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 const DEFAULT_AZ = -0.72;  // azimuth: rotation around the Z axis
@@ -28,7 +28,8 @@ export class Graph3D {
   constructor(container, { onPointMove = null } = {}) {
     this.container = container;
     this.onPointMove = onPointMove;
-    this.scale = 34;                 // px per world unit
+    this.zoomK = 1;                  // user zoom multiplier over the fitted scale
+    this.scale = 34;                 // effective px per world unit (set in render)
     this.origin = { x: 300, y: 300 }; // screen px of world origin
     this.az = DEFAULT_AZ;
     this.el = DEFAULT_EL;
@@ -37,6 +38,7 @@ export class Graph3D {
     this.extras = [];                 // functions(g, project) for custom drawing
     this.selected = null;
     this.pointers = new Map();
+    this.lastW = 0; this.lastH = 0;
     this.buildDom();
     this.bindEvents();
   }
@@ -52,7 +54,7 @@ export class Graph3D {
         <button type="button" data-act="out" aria-label="تصغير">−</button>
         <button type="button" data-act="reset" aria-label="إعادة الضبط">⟲</button>
       </div>
-      <p class="graph3d-hint">اسحب الخلفية للتدوير حول المشهد · Shift + سحب (أو الزر الأيمن) للتحريك · عجلة الفأرة أو القرص للتكبير · اسحب أي نقطة لتنقلها</p>`;
+      <p class="graph3d-hint">الرسم ثابت في المنتصف ولا يتحرك · اسحب النقاط الملونة لتحريكها · عجلة الفأرة أو أزرار + و − للتكبير والتصغير</p>`;
     this.container.appendChild(wrap);
     this.svg = wrap.querySelector('svg');
     this.gGrid = el('g', { class: 'g-grid' }, this.svg);
@@ -60,8 +62,8 @@ export class Graph3D {
     this.gPoints = el('g', { class: 'g-points' }, this.svg);
     wrap.querySelectorAll('[data-act]').forEach(b =>
       b.addEventListener('click', () => {
-        if (b.dataset.act === 'in') this.zoomAt(1.25, this.center());
-        if (b.dataset.act === 'out') this.zoomAt(0.8, this.center());
+        if (b.dataset.act === 'in') this.zoomAt(1.25);
+        if (b.dataset.act === 'out') this.zoomAt(0.8);
         if (b.dataset.act === 'reset') this.reset();
       }));
     new ResizeObserver(() => this.render()).observe(wrap);
@@ -72,11 +74,11 @@ export class Graph3D {
     return { x: r.width / 2, y: r.height / 2 };
   }
   reset() {
-    this.scale = 34;
+    this.zoomK = 1;
     this.az = DEFAULT_AZ;
     this.el = DEFAULT_EL;
     const c = this.center();
-    this.origin = { x: c.x * 0.42, y: c.y * 0.62 };
+    this.origin = { x: c.x * 0.5, y: c.y * 0.55 };
     this.render();
   }
 
@@ -116,14 +118,9 @@ export class Graph3D {
   addExtra(fn) { this.extras.push(fn); this.render(); }
   clearExtras() { this.extras = []; this.render(); }
 
-  zoomAt(factor, at) {
-    const ns = Math.min(140, Math.max(10, this.scale * factor));
-    const k = ns / this.scale;
-    this.origin = {
-      x: at.x - (at.x - this.origin.x) * k,
-      y: at.y - (at.y - this.origin.y) * k,
-    };
-    this.scale = ns;
+  zoomAt(factor) {
+    // Zoom around the fixed center: the scene itself never translates.
+    this.zoomK = Math.min(2.2, Math.max(0.55, this.zoomK * factor));
     this.render();
   }
 
@@ -131,12 +128,13 @@ export class Graph3D {
     const svg = this.svg;
     svg.addEventListener('contextmenu', e => e.preventDefault());
     svg.addEventListener('pointerdown', e => {
+      e.preventDefault();
       svg.setPointerCapture(e.pointerId);
       const hit = e.target.closest?.('[data-point]');
       this.pointers.set(e.pointerId, {
         x: e.clientX, y: e.clientY,
         pointId: hit ? hit.dataset.point : null,
-        mode: hit ? 'point' : (e.button === 2 || e.shiftKey || e.ctrlKey ? 'pan' : 'orbit'),
+        mode: hit ? 'point' : 'none',
         moved: false,
       });
       if (hit) this.selected = hit.dataset.point;
@@ -154,14 +152,8 @@ export class Graph3D {
         st.x = e.clientX; st.y = e.clientY;
         const newDist = Math.hypot(st.x - other.x, st.y - other.y);
         const newMid = { x: (st.x + other.x) / 2, y: (st.y + other.y) / 2 };
-        // Two-finger drag pans; pinch zooms.
-        this.origin.x += newMid.x - prevMid.x;
-        this.origin.y += newMid.y - prevMid.y;
-        if (prevDist > 0) {
-          const rect = svg.getBoundingClientRect();
-          const mid = { x: newMid.x - rect.left, y: newMid.y - rect.top };
-          this.zoomAt(newDist / prevDist, mid);
-        } else this.render();
+        // Pinch zooms around the fixed center; the scene never pans.
+        if (prevDist > 0) this.zoomAt(newDist / prevDist);
         return;
       }
       st.x = e.clientX; st.y = e.clientY;
@@ -174,29 +166,28 @@ export class Graph3D {
           this.render();
           this.onPointMove?.(st.pointId, { ...pt.pos });
         }
-      } else if (st.mode === 'pan') {
-        this.origin.x += dx; this.origin.y += dy;
-        this.render();
-      } else {
-        // Orbit: look around the scene.
-        this.az += dx * 0.008;
-        this.el = Math.min(1.45, Math.max(0.08, this.el + dy * 0.008));
-        this.render();
       }
+      // Background drags do nothing: the view is fixed and centered.
     });
     const end = e => this.pointers.delete(e.pointerId);
     svg.addEventListener('pointerup', end);
     svg.addEventListener('pointercancel', end);
     svg.addEventListener('wheel', e => {
       e.preventDefault();
-      const rect = svg.getBoundingClientRect();
-      this.zoomAt(e.deltaY < 0 ? 1.12 : 0.89, { x: e.clientX - rect.left, y: e.clientY - rect.top });
+      this.zoomAt(e.deltaY < 0 ? 1.12 : 0.89);
     }, { passive: false });
   }
 
   render() {
     const rect = this.svg.getBoundingClientRect();
     if (rect.width < 10) return;
+    if (Math.abs(rect.width - this.lastW) > 1 || Math.abs(rect.height - this.lastH) > 1) {
+      this.lastW = rect.width; this.lastH = rect.height;
+      this.origin = { x: rect.width * 0.5, y: rect.height * 0.55 };
+    }
+    // Auto-fit: the whole scene (floor ±8 plus axes) fits inside the canvas, centered.
+    const fit = Math.min((rect.width - 36) / 23.5, (rect.height - 36) / 15.8);
+    this.scale = Math.min(46, Math.max(11, fit)) * this.zoomK;
     this.svg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
     this.gGrid.innerHTML = ''; this.gScene.innerHTML = ''; this.gPoints.innerHTML = '';
     this.drawGrid();
