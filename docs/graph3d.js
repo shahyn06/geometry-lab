@@ -48,13 +48,13 @@ export class Graph3D {
     const wrap = document.createElement('div');
     wrap.className = 'graph3d-wrap';
     wrap.innerHTML = `
-      <svg class="graph3d" role="img" aria-label="رسم ثلاثي الأبعاد تفاعلي"></svg>
+      <svg class="graph3d" role="img" aria-label="Interactive 3D graph"></svg>
       <div class="graph3d-tools">
-        <button type="button" data-act="in" aria-label="تكبير">+</button>
-        <button type="button" data-act="out" aria-label="تصغير">−</button>
-        <button type="button" data-act="reset" aria-label="إعادة الضبط">⟲</button>
+        <button type="button" data-act="in" aria-label="Zoom in">+</button>
+        <button type="button" data-act="out" aria-label="Zoom out">−</button>
+        <button type="button" data-act="reset" aria-label="Reset view">⟲</button>
       </div>
-      <p class="graph3d-hint">الرسم ثابت في المنتصف ولا يتحرك · اسحب النقاط الملونة لتحريكها · عجلة الفأرة أو أزرار + و − للتكبير والتصغير</p>`;
+      <p class="graph3d-hint">The graph is fixed in the center and does not move · Drag the colored points to move them · Mouse wheel or the + / − buttons zoom</p>`;
     this.container.appendChild(wrap);
     this.svg = wrap.querySelector('svg');
     this.gGrid = el('g', { class: 'g-grid' }, this.svg);

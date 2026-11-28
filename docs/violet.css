@@ -21,7 +21,8 @@
   --graph-muted:#7c8db5;--graph-dot-border:#ffffff;--graph-bracket:#eef3ff;
 }
 
-body{font-family:'Cairo','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+h1,h2,h3,.brand,.lab-switch>button,.geo-section>h2{font-family:'Archivo','Inter',sans-serif}
 html[data-theme="light"] body{background:#ffffff}
 :root:not([data-theme="light"]) body{background:#0b0d12}
 

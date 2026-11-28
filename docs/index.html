@@ -1,164 +1,164 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="معمل الهندسة التحليلية التفاعلي من سعيد شاهين: متجهات وخطوط ومستويات في ثلاثة أبعاد، برسوم تفاعلية وخطوات واضحة.">
+  <meta name="description" content="An interactive analytic geometry lab by Saeed Shahyn: vectors, lines and planes in three dimensions, with interactive graphs and clear step-by-step solutions.">
   <meta name="author" content="saeed shahyn"><meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#efe9fd"><title>معمل الهندسة · الهندسة التحليلية في ثلاثة أبعاد</title>
-  <meta property="og:title" content="معمل الهندسة التحليلية · سعيد شاهين"><meta property="og:description" content="معمل تفاعلي للهندسة التحليلية: متجهات وخطوط ومستويات في ثلاثة أبعاد."><meta property="og:type" content="website">
+  <meta name="theme-color" content="#ffffff"><title>Geometry Lab · Analytic Geometry in Three Dimensions</title>
+  <meta property="og:title" content="Analytic Geometry Lab · Saeed Shahyn"><meta property="og:description" content="An interactive lab for analytic geometry: vectors, lines and planes in three dimensions."><meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script src="language.js?v=2"></script><script src="theme-init.js"></script><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="additions.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="light.css"><link rel="stylesheet" href="language.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="violet.css?v=2"><link rel="stylesheet" href="geometry.css?v=5"><script type="module" src="app.js"></script><script type="module" src="geometry-ui.js?v=5"></script>
+  <script src="theme-init.js?v=2"></script><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="additions.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="light.css"><link rel="stylesheet" href="language.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="violet.css?v=3"><link rel="stylesheet" href="geometry.css?v=5"><script type="module" src="app.js"></script><script type="module" src="geometry-ui.js?v=6"></script>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#" data-no-translate><span class="brand-icon">g<span>↗</span></span><span>geometry<span class="brand-light"> / lab</span></span></a><nav aria-label="التنقل الرئيسي"><a class="nav-active" href="#workbench">مساحة العمل</a></nav><div class="header-actions"><button type="button" id="language-toggle" class="language-toggle" aria-label="Switch to English" title="Switch to English" lang="en" data-no-translate>English</button><button type="button" id="theme-toggle" class="theme-toggle" aria-label="التبديل إلى الوضع الداكن" title="التبديل إلى الوضع الداكن"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">داكن</span></button><span class="private" aria-label="معمل متاح للجميع"><svg class="public-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> معمل متاح للجميع</span></div></header>
+<header class="topbar"><a class="brand" href="#" data-no-translate><span class="brand-icon">g<span>↗</span></span><span>geometry<span class="brand-light"> / lab</span></span></a><nav aria-label="Main navigation"><a class="nav-active" href="#workbench">Workspace</a></nav><div class="header-actions"><span class="private" aria-label="Public lab"><svg class="public-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> Public lab</span></div></header>
 <main id="workbench">
-  <section class="intro"><div><p class="eyebrow"><span></span> معملك التفاعلي للهندسة التحليلية</p><h1>نقط وخطوط ومستويات.<br class="mobile-break"> شاهد كيف تتقاطع<span>.</span></h1><p>استكشف المتجهات والخطوط والمستويات في الفراغ <span class="bb">ℝ</span>³ — كل موضوع تجربة تفاعلية تحرّكها وتقيسها وتسأل عنها.</p></div><div class="intro-note"><span class="note-orbit">△</span><p>تعلّم بتغيير<br><strong>شيء واحد في كل مرة.</strong></p></div></section>
-  <div class="lab-switch" role="tablist" aria-label="موضوع المعمل"><button role="tab" aria-selected="true" aria-controls="coords-lab" data-workspace="coords"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6" stroke-linecap="round"><path d="M12 38 H42 M12 38 V8 M12 38 L27 23"/><circle cx="31" cy="15" r="4.5" fill="#0066ff" stroke="none"/></svg>الإحداثيات والمسافة <span>نظام ثلاثي الأبعاد</span></button><button role="tab" aria-selected="false" aria-controls="sphere-lab" data-workspace="sphere"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6"><circle cx="24" cy="24" r="16"/><ellipse cx="24" cy="24" rx="16" ry="6.5"/><circle cx="24" cy="24" r="3" fill="#0066ff" stroke="none"/></svg>الكرة <span>المركز ونصف القطر</span></button><button role="tab" aria-selected="false" aria-controls="vectors-lab" data-workspace="vectors"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6" stroke-linecap="round"><path d="M10 38 L33 13 M33 13 h-8 M33 13 v8"/><path d="M10 38 L39 29 M39 29 h-8 M39 29 v-7" stroke="#0066ff"/></svg>المتجهات <span>الضرب القياسي والاتجاهي</span></button><button role="tab" aria-selected="false" aria-controls="line-lab" data-workspace="line"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6" stroke-linecap="round"><path d="M7 41 L41 7"/><path d="M20 41 A13 13 0 0 0 15 30" stroke="#0066ff"/><circle cx="14" cy="34" r="3" fill="#16181d" stroke="none"/><circle cx="34" cy="14" r="3" fill="#0066ff" stroke="none"/></svg>اتجاه الخط المستقيم <span>زوايا وجيوب تمام الاتجاه</span></button><button role="tab" aria-selected="false" aria-controls="systems-lab" data-workspace="systems"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6"><ellipse cx="24" cy="12" rx="13" ry="5"/><path d="M11 12 v22 a13 5 0 0 0 26 0 V12"/><path d="M11 23 a13 5 0 0 0 26 0" stroke="#0066ff"/></svg>الإحداثيات الأسطوانية والكروية <span>التحويل بين الأنظمة</span></button><button role="tab" aria-selected="false" aria-controls="lineeq-lab" data-workspace="lineeq"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6" stroke-linecap="round"><path d="M5 35 L43 13" stroke-dasharray="5 5"/><path d="M16 28 L32 19"/><circle cx="16" cy="28" r="3.5" fill="#0066ff" stroke="none"/><circle cx="32" cy="19" r="3.5" fill="#16181d" stroke="none"/></svg>معادلات الخط المستقيم <span>الاتجاهية والبارامترية والمتماثلة</span></button><button role="tab" aria-selected="false" aria-controls="twolines-lab" data-workspace="twolines"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6" stroke-linecap="round"><path d="M9 8 L39 40"/><path d="M39 8 L9 40" stroke="#0066ff"/></svg>خطان في الفراغ <span>التقاطع والتخالف ومسافة نقطة عن خط</span></button><button role="tab" aria-selected="false" aria-controls="planes-lab" data-workspace="planes"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6" stroke-linejoin="round"><path d="M9 31 L29 31 L41 17 L21 17 Z"/><path d="M25 24 V7 M25 7 l-4 5 M25 7 l4 5" stroke="#0066ff"/><circle cx="25" cy="24" r="3" fill="#0066ff" stroke="none"/></svg>المستوى <span>النواظم والمسافات وتقاطع المستويات</span></button></div>
-  <section id="coords-lab" aria-label="معمل الإحداثيات والمسافة">
+  <section class="intro"><div><p class="eyebrow"><span></span> Your interactive analytic geometry lab</p><h1>Points, lines and planes.<br class="mobile-break"> See how they meet<span>.</span></h1><p>Explore vectors, lines and planes in the space <span class="bb">ℝ</span>³ — every topic is an interactive experiment you can move, measure and question.</p></div><div class="intro-note"><span class="note-orbit">△</span><p>Learn by changing<br><strong>one thing at a time.</strong></p></div></section>
+  <div class="lab-switch" role="tablist" aria-label="Lab topics"><button role="tab" aria-selected="true" aria-controls="coords-lab" data-workspace="coords"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6" stroke-linecap="round"><path d="M12 38 H42 M12 38 V8 M12 38 L27 23"/><circle cx="31" cy="15" r="4.5" fill="#0066ff" stroke="none"/></svg>Coordinates and Distance <span>The 3D coordinate system</span></button><button role="tab" aria-selected="false" aria-controls="sphere-lab" data-workspace="sphere"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6"><circle cx="24" cy="24" r="16"/><ellipse cx="24" cy="24" rx="16" ry="6.5"/><circle cx="24" cy="24" r="3" fill="#0066ff" stroke="none"/></svg>The Sphere <span>Center and radius</span></button><button role="tab" aria-selected="false" aria-controls="vectors-lab" data-workspace="vectors"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6" stroke-linecap="round"><path d="M10 38 L33 13 M33 13 h-8 M33 13 v8"/><path d="M10 38 L39 29 M39 29 h-8 M39 29 v-7" stroke="#0066ff"/></svg>Vectors <span>Dot and cross products</span></button><button role="tab" aria-selected="false" aria-controls="line-lab" data-workspace="line"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6" stroke-linecap="round"><path d="M7 41 L41 7"/><path d="M20 41 A13 13 0 0 0 15 30" stroke="#0066ff"/><circle cx="14" cy="34" r="3" fill="#16181d" stroke="none"/><circle cx="34" cy="14" r="3" fill="#0066ff" stroke="none"/></svg>Direction of a Line <span>Direction cosines and angles</span></button><button role="tab" aria-selected="false" aria-controls="systems-lab" data-workspace="systems"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6"><ellipse cx="24" cy="12" rx="13" ry="5"/><path d="M11 12 v22 a13 5 0 0 0 26 0 V12"/><path d="M11 23 a13 5 0 0 0 26 0" stroke="#0066ff"/></svg>Cylindrical and Spherical Coordinates <span>Converting between systems</span></button><button role="tab" aria-selected="false" aria-controls="lineeq-lab" data-workspace="lineeq"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6" stroke-linecap="round"><path d="M5 35 L43 13" stroke-dasharray="5 5"/><path d="M16 28 L32 19"/><circle cx="16" cy="28" r="3.5" fill="#0066ff" stroke="none"/><circle cx="32" cy="19" r="3.5" fill="#16181d" stroke="none"/></svg>Equations of a Line <span>Vector, parametric and symmetric forms</span></button><button role="tab" aria-selected="false" aria-controls="twolines-lab" data-workspace="twolines"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6" stroke-linecap="round"><path d="M9 8 L39 40"/><path d="M39 8 L9 40" stroke="#0066ff"/></svg>Two Lines in Space <span>Intersection, skewness, point-to-line distance</span></button><button role="tab" aria-selected="false" aria-controls="planes-lab" data-workspace="planes"><svg class="tab-ico" viewBox="0 0 48 48" fill="none" stroke="#16181d" stroke-width="2.6" stroke-linejoin="round"><path d="M9 31 L29 31 L41 17 L21 17 Z"/><path d="M25 24 V7 M25 7 l-4 5 M25 7 l4 5" stroke="#0066ff"/><circle cx="25" cy="24" r="3" fill="#0066ff" stroke="none"/></svg>The Plane <span>Normals, distances and intersecting planes</span></button></div>
+  <section id="coords-lab" aria-label="Coordinates and distance lab">
     <div class="geo-layout">
       <div class="geo-panel">
-        <h2>نقطتان في الفراغ</h2>
-        <p>حرّك النقطتين بسحبهما في الرسم، أو اكتب إحداثياتهما هنا. السحب ينقل النقطة في مستوى ثابت الارتفاع، والمنزلق يغيّر ارتفاعها z.</p>
+        <h2>Two points in space</h2>
+        <p>Drag the two points in the graph, or type their coordinates here. Dragging moves a point in a plane of constant height; the slider changes its height z.</p>
         <div class="point-controls" id="coords-controls"></div>
         <div class="formula" dir="ltr">d(P<sub>1</sub>,P<sub>2</sub>) = √[(x<sub>2</sub>−x<sub>1</sub>)<sup>2</sup> + (y<sub>2</sub>−y<sub>1</sub>)<sup>2</sup> + (z<sub>2</sub>−z<sub>1</sub>)<sup>2</sup>]</div>
         <div class="geo-readout" id="coords-readout"></div>
-        <h3>المستويات والمحاور الإحداثية</h3>
-        <p>المستوى XOY معادلته <bdi dir="ltr">z = 0</bdi> لأن كل نقطة عليه ارتفاعها صفر، والمستوى YOZ معادلته <bdi dir="ltr">x = 0</bdi>، والمستوى XOZ معادلته <bdi dir="ltr">y = 0</bdi>. أما المحاور: محور x معادلتاه <bdi dir="ltr">y = 0, z = 0</bdi>، ومحور y معادلتاه <bdi dir="ltr">x = 0, z = 0</bdi>، ومحور z معادلتاه <bdi dir="ltr">x = 0, y = 0</bdi>.</p>
-        <p><strong>ملحوظة:</strong> المستوى له معادلة واحدة، والخط (المحور) له معادلتان، والنقطة لها ثلاث معادلات.</p>
+        <h3>The coordinate planes and axes</h3>
+        <p>The XOY plane has equation <bdi dir="ltr">z = 0</bdi> because every point on it has height zero; the YOZ plane has equation <bdi dir="ltr">x = 0</bdi>, and the XOZ plane <bdi dir="ltr">y = 0</bdi>. The axes: the x-axis has equations <bdi dir="ltr">y = 0, z = 0</bdi>, the y-axis <bdi dir="ltr">x = 0, z = 0</bdi>, and the z-axis <bdi dir="ltr">x = 0, y = 0</bdi>.</p>
+        <p><strong>Note:</strong> a plane has one equation, a line (or axis) has two equations, and a point has three equations.</p>
       </div>
       <div id="coords-graph"></div>
     </div>
     <div class="geo-section">
-      <h2>التطبيق — أسئلة المحاضرة بحلولها</h2>
-      <p class="lead">نفس أسئلة كراسة المحاضرة (Lec 1 و Section 1) بحلولها خطوة بخطوة. زر «جرّبها في الرسم» بينقل نقط السؤال للرسم التفاعلي فوق.</p>
+      <h2>Worked examples</h2>
+      <p class="lead">Step-by-step solutions. The “Try it in the graph” button loads the example’s points into the interactive graph above.</p>
       <div id="coords-examples"></div>
     </div>
   </section>
-  <section id="sphere-lab" aria-label="معمل الكرة" hidden>
+  <section id="sphere-lab" aria-label="Sphere lab" hidden>
     <div class="geo-layout">
       <div class="geo-panel">
-        <h2>الكرة — المركز ونصف القطر</h2>
-        <p>اسحب مركز الكرة <span class="cal">𝒮</span> في الرسم وغيّر نصف قطرها بالمنزلق، وشاهد معادلتها بالصورتين القياسية والعامة تتحدث فورًا.</p>
+        <h2>The sphere — center and radius</h2>
+        <p>Drag the center of the sphere <span class="cal">𝒮</span> in the graph and change its radius with the slider, and watch its equation update instantly in both standard and general form.</p>
         <div class="point-controls" id="sphere-controls"></div>
         <div class="formula" dir="ltr">(x−a)<sup>2</sup> + (y−b)<sup>2</sup> + (z−c)<sup>2</sup> = r<sup>2</sup></div>
         <div class="geo-readout" id="sphere-readout"></div>
-        <h3>الصورة العامة</h3>
-        <p>أي معادلة من الدرجة الثانية <bdi dir="ltr">x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup> + 2gx + 2fy + 2kz + d = 0</bdi> تمثل كرة بشرطين: معاملات x<sup>2</sup> وy<sup>2</sup> وz<sup>2</sup> متساوية، ومعاملات xy وyz وxz بصفر. عندها المركز <bdi dir="ltr">(−g, −f, −k)</bdi> ونصف القطر <bdi dir="ltr">r = √(g<sup>2</sup> + f<sup>2</sup> + k<sup>2</sup> − d)</bdi>، حيث g نصف معامل x وf نصف معامل y وk نصف معامل z وd الحد المطلق.</p>
+        <h3>The general form</h3>
+        <p>Any second-degree equation <bdi dir="ltr">x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup> + 2gx + 2fy + 2kz + d = 0</bdi> represents a sphere under two conditions: the coefficients of x<sup>2</sup>, y<sup>2</sup> and z<sup>2</sup> are equal, and the coefficients of xy, yz and xz are zero. Then the center is <bdi dir="ltr">(−g, −f, −k)</bdi> and the radius is <bdi dir="ltr">r = √(g<sup>2</sup> + f<sup>2</sup> + k<sup>2</sup> − d)</bdi>, where g is half the coefficient of x, f half the coefficient of y, k half the coefficient of z, and d the constant term.</p>
       </div>
       <div id="sphere-graph"></div>
     </div>
     <div class="geo-section">
-      <h2>التطبيق — أسئلة المحاضرة بحلولها</h2>
-      <p class="lead">أسئلة الكرة من Lec 1 و Lec 2 و Section 2 بحلولها خطوة بخطوة.</p>
+      <h2>Worked examples</h2>
+      <p class="lead">Step-by-step solutions on spheres: standard form, general form, diameter endpoints, and sphere-or-not checks.</p>
       <div id="sphere-examples"></div>
     </div>
   </section>
-  <section id="vectors-lab" aria-label="معمل المتجهات" hidden>
+  <section id="vectors-lab" aria-label="Vectors lab" hidden>
     <div class="geo-layout">
       <div class="geo-panel">
-        <h2>متجهان من نقطة الأصل</h2>
-        <p>اسحب طرفي المتجهين u و v في الرسم أو اكتب مركباتهما، وشاهد الطول والضرب القياسي والاتجاهي والزاوية بينهما.</p>
+        <h2>Two vectors from the origin</h2>
+        <p>Drag the tips of the vectors u and v in the graph or type their components, and watch the magnitudes, the dot product, the cross product and the angle between them.</p>
         <div class="point-controls" id="vectors-controls"></div>
         <div class="geo-readout" id="vectors-readout"></div>
-        <h3>تذكير سريع</h3>
-        <p>مركبات أي متجه بين نقطتين هي النهاية − البداية. الضرب القياسي ناتجه <strong>عدد</strong> ويساوي صفرًا عند التعامد، والضرب الاتجاهي ناتجه <strong>متجه</strong> عمودي على المتجهين ويساوي صفرًا عند التوازي. ومتجه الوحدة في اتجاه v هو <bdi dir="ltr">e = v / |v|</bdi>.</p>
+        <h3>Quick reminder</h3>
+        <p>The components of a vector between two points are end − start. The dot product gives a <strong>number</strong> and equals zero when the vectors are perpendicular; the cross product gives a <strong>vector</strong> perpendicular to both and equals zero when they are parallel. The unit vector in the direction of v is <bdi dir="ltr">e = v / |v|</bdi>.</p>
       </div>
       <div id="vectors-graph"></div>
     </div>
     <div class="geo-section">
-      <h2>التطبيق — أسئلة المحاضرة بحلولها</h2>
-      <p class="lead">أسئلة المتجهات من Lec 2 و Lec 3 بحلولها خطوة بخطوة.</p>
+      <h2>Worked examples</h2>
+      <p class="lead">Step-by-step solutions on vector operations, unit vectors, and the dot, cross and scalar triple products.</p>
       <div id="vectors-examples"></div>
     </div>
   </section>
-  <section id="line-lab" aria-label="معمل اتجاه الخط المستقيم" hidden>
+  <section id="line-lab" aria-label="Line direction lab" hidden>
     <div class="geo-layout">
       <div class="geo-panel">
-        <h2>خط مستقيم يمر بنقطتين</h2>
-        <p>اسحب النقطتين P<sub>1</sub> و P<sub>2</sub> وشاهد أعداد الاتجاه ونسبه وجيوب تمام الاتجاه وزوايا الاتجاه تتحدث فورًا.</p>
+        <h2>A line through two points</h2>
+        <p>Drag the points P<sub>1</sub> and P<sub>2</sub> and watch the direction numbers, their ratios, the direction cosines and the direction angles update instantly.</p>
         <div class="point-controls" id="line-controls"></div>
         <div class="geo-readout" id="line-readout"></div>
-        <h3>القواعد الأساسية</h3>
-        <p>أعداد الاتجاه هي فروق الإحداثيات <bdi dir="ltr">(a, b, c) = P<sub>2</sub> − P<sub>1</sub></bdi>، وجيوب التمام هي <bdi dir="ltr">l = a/r</bdi> و <bdi dir="ltr">m = b/r</bdi> و <bdi dir="ltr">n = c/r</bdi> حيث <bdi dir="ltr">r = √(a² + b² + c²)</bdi>، ودائمًا <bdi dir="ltr">l² + m² + n² = 1</bdi>. الزاوية بين مستقيمين: <bdi dir="ltr">cos θ = l<sub>1</sub>l<sub>2</sub> + m<sub>1</sub>m<sub>2</sub> + n<sub>1</sub>n<sub>2</sub></bdi>، والتعامد شرطه <bdi dir="ltr">a<sub>1</sub>a<sub>2</sub> + b<sub>1</sub>b<sub>2</sub> + c<sub>1</sub>c<sub>2</sub> = 0</bdi>، والتوازي شرطه تناسب الأعداد: <bdi dir="ltr">a<sub>1</sub>/a<sub>2</sub> = b<sub>1</sub>/b<sub>2</sub> = c<sub>1</sub>/c<sub>2</sub></bdi>.</p>
+        <h3>The key rules</h3>
+        <p>The direction numbers are the coordinate differences <bdi dir="ltr">(a, b, c) = P<sub>2</sub> − P<sub>1</sub></bdi>, and the direction cosines are <bdi dir="ltr">l = a/r</bdi>, <bdi dir="ltr">m = b/r</bdi> and <bdi dir="ltr">n = c/r</bdi> where <bdi dir="ltr">r = √(a² + b² + c²)</bdi>, and always <bdi dir="ltr">l² + m² + n² = 1</bdi>. The angle between two lines: <bdi dir="ltr">cos θ = l<sub>1</sub>l<sub>2</sub> + m<sub>1</sub>m<sub>2</sub> + n<sub>1</sub>n<sub>2</sub></bdi>; perpendicularity requires <bdi dir="ltr">a<sub>1</sub>a<sub>2</sub> + b<sub>1</sub>b<sub>2</sub> + c<sub>1</sub>c<sub>2</sub> = 0</bdi>, and parallelism requires proportional direction numbers: <bdi dir="ltr">a<sub>1</sub>/a<sub>2</sub> = b<sub>1</sub>/b<sub>2</sub> = c<sub>1</sub>/c<sub>2</sub></bdi>.</p>
       </div>
       <div id="line-graph"></div>
     </div>
     <div class="geo-section">
-      <h2>التطبيق — أسئلة المحاضرة بحلولها</h2>
-      <p class="lead">أسئلة اتجاه الخط من Lec 4 و Section 3 بحلولها خطوة بخطوة.</p>
+      <h2>Worked examples</h2>
+      <p class="lead">Step-by-step solutions on direction numbers, direction cosines, direction angles and parallel lines.</p>
       <div id="line-examples"></div>
     </div>
   </section>
-  <section id="systems-lab" aria-label="معمل أنظمة الإحداثيات" hidden>
+  <section id="systems-lab" aria-label="Coordinate systems lab" hidden>
     <div class="geo-layout">
       <div class="geo-panel">
-        <h2>نقطة واحدة — ثلاثة أنظمة</h2>
-        <p>اسحب النقطة P في الرسم وشاهد إحداثياتها الكارتيزية والأسطوانية والكروية في نفس اللحظة.</p>
+        <h2>One point — three systems</h2>
+        <p>Drag the point P in the graph and watch its Cartesian, cylindrical and spherical coordinates at the same moment.</p>
         <div class="point-controls" id="systems-controls"></div>
         <div class="geo-readout" id="systems-readout"></div>
-        <h3>علاقات التحويل</h3>
-        <p>أسطواني: <bdi dir="ltr">x = r cos θ</bdi>، <bdi dir="ltr">y = r sin θ</bdi>، <bdi dir="ltr">r = √(x² + y²)</bdi>، <bdi dir="ltr">tan θ = y/x</bdi> والارتفاع z كما هو. كروي: <bdi dir="ltr">x = ρ sin φ cos θ</bdi>، <bdi dir="ltr">y = ρ sin φ sin θ</bdi>، <bdi dir="ltr">z = ρ cos φ</bdi>، <bdi dir="ltr">ρ = √(x² + y² + z²)</bdi>، <bdi dir="ltr">tan φ = √(x² + y²)/z</bdi>. أسطح خاصة: <bdi dir="ltr">ρ = C</bdi> كرة، و <bdi dir="ltr">φ = C</bdi> نصف مخروط حول محور z، و <bdi dir="ltr">r = C</bdi> أسطوانة حول محور z.</p>
+        <h3>Conversion relations</h3>
+        <p>Cylindrical: <bdi dir="ltr">x = r cos θ</bdi>, <bdi dir="ltr">y = r sin θ</bdi>, <bdi dir="ltr">r = √(x² + y²)</bdi>, <bdi dir="ltr">tan θ = y/x</bdi>, and the height z is unchanged. Spherical: <bdi dir="ltr">x = ρ sin φ cos θ</bdi>, <bdi dir="ltr">y = ρ sin φ sin θ</bdi>, <bdi dir="ltr">z = ρ cos φ</bdi>, <bdi dir="ltr">ρ = √(x² + y² + z²)</bdi>, <bdi dir="ltr">tan φ = √(x² + y²)/z</bdi>. Special surfaces: <bdi dir="ltr">ρ = C</bdi> is a sphere, <bdi dir="ltr">φ = C</bdi> is a half-cone about the z-axis, and <bdi dir="ltr">r = C</bdi> is a cylinder about the z-axis.</p>
       </div>
       <div id="systems-graph"></div>
     </div>
     <div class="geo-section">
-      <h2>التطبيق — أسئلة المحاضرة بحلولها</h2>
-      <p class="lead">أسئلة التحويل بين الأنظمة من Lec 4 و Lec 5 بحلولها خطوة بخطوة.</p>
+      <h2>Worked examples</h2>
+      <p class="lead">Step-by-step solutions on converting points and surfaces between the three coordinate systems.</p>
       <div id="systems-examples"></div>
     </div>
   </section>
-  <section id="lineeq-lab" aria-label="معمل معادلات الخط المستقيم" hidden>
+  <section id="lineeq-lab" aria-label="Line equations lab" hidden>
     <div class="geo-layout">
       <div class="geo-panel">
-        <h2>خط يمر بنقطة في اتجاه معلوم</h2>
-        <p>اسحب نقطة البداية P<sub>0</sub> ونقطة الاتجاه Q (الاتجاه v = Q − P<sub>0</sub>)، وحرّك البارامتر λ لتمشي بالنقطة R على طول الخط.</p>
+        <h2>A line through a point in a given direction</h2>
+        <p>Drag the starting point P<sub>0</sub> and the direction point Q (the direction is v = Q − P<sub>0</sub>), and move the parameter λ to walk the point R along the line.</p>
         <div class="point-controls" id="lineeq-controls"></div>
         <div class="geo-readout" id="lineeq-readout"></div>
-        <h3>الصور الثلاث</h3>
-        <p>الاتجاهية: <bdi dir="ltr">r = r<sub>0</sub> + λv</bdi> حيث r<sub>0</sub> متجه موضع نقطة البداية و v متجه الاتجاه. البارامترية: نفكّها على المركبات الثلاث. المتماثلة: نحذف λ من الثلاث معادلات. ولو اعتبرنا λ هو الزمن، صارت المعادلة وصفًا لحركة جسيم على الخط.</p>
+        <h3>The three forms</h3>
+        <p>Vector form: <bdi dir="ltr">r = r<sub>0</sub> + λv</bdi> where r<sub>0</sub> is the position vector of the starting point and v is the direction vector. Parametric form: split it into the three components. Symmetric form: eliminate λ from the three equations. And if λ is taken as time, the equation describes a particle moving along the line.</p>
       </div>
       <div id="lineeq-graph"></div>
     </div>
     <div class="geo-section">
-      <h2>التطبيق — أسئلة المحاضرة بحلولها</h2>
-      <p class="lead">أسئلة معادلات الخط من Lec 5 و Lec 6 و Section 4 بحلولها خطوة بخطوة.</p>
+      <h2>Worked examples</h2>
+      <p class="lead">Step-by-step solutions on the equations of a line: through a point, through two points, intersections with planes, and motion along a line.</p>
       <div id="lineeq-examples"></div>
     </div>
   </section>
-  <section id="twolines-lab" aria-label="معمل خطين في الفراغ" hidden>
+  <section id="twolines-lab" aria-label="Two lines lab" hidden>
     <div class="geo-layout">
       <div class="geo-panel">
-        <h2>خطان ونقطة في الفراغ</h2>
-        <p>اسحب نقاط الخطين L<sub>1</sub> و L<sub>2</sub> والنقطة S، وشاهد علاقة الخطين (تقاطع، توازٍ، تطابق، تخالف) ومسافة S العمودية عن L<sub>1</sub>.</p>
+        <h2>Two lines and a point in space</h2>
+        <p>Drag the points of the lines L<sub>1</sub> and L<sub>2</sub> and the point S, and watch the relationship between the lines (intersecting, parallel, coincident, skew) and the perpendicular distance from S to L<sub>1</sub>.</p>
         <div class="point-controls" id="twolines-controls"></div>
         <div class="geo-readout" id="twolines-readout"></div>
-        <h3>الحالات الأربع</h3>
-        <p><strong>متقاطعان</strong>: نقطة مشتركة واحدة. <strong>متطابقان</strong>: نقاط مشتركة لا نهائية. <strong>متوازيان</strong>: في مستوى واحد ولا نقاط مشتركة. <strong>متخالفان</strong>: غير متوازيين وغير متقاطعين ولا يجمعهما مستوى واحد. ومسافة نقطة S عن خط يمر بـ P في اتجاه v هي <bdi dir="ltr">b = |PS→ × v| / |v|</bdi>.</p>
+        <h3>The four cases</h3>
+        <p><strong>Intersecting</strong>: one common point. <strong>Coincident</strong>: infinitely many common points. <strong>Parallel</strong>: in one plane, with no common points. <strong>Skew</strong>: not parallel, not intersecting, and no single plane contains them. The distance from a point S to a line through P with direction v is <bdi dir="ltr">b = |PS→ × v| / |v|</bdi>.</p>
       </div>
       <div id="twolines-graph"></div>
     </div>
     <div class="geo-section">
-      <h2>التطبيق — أسئلة المحاضرة بحلولها</h2>
-      <p class="lead">أسئلة Lec 6 بحلولها خطوة بخطوة.</p>
+      <h2>Worked examples</h2>
+      <p class="lead">Step-by-step solutions: proving two lines are skew, and the distance from a point to a line.</p>
       <div id="twolines-examples"></div>
     </div>
   </section>
-  <section id="planes-lab" aria-label="معمل المستوى" hidden>
+  <section id="planes-lab" aria-label="Plane lab" hidden>
     <div class="geo-layout">
       <div class="geo-panel">
-        <h2>المستوى — المعادلة والمسافة</h2>
-        <p>غيّر معاملات المستوى واسحب النقطة S، وشاهد المستوى مرسومًا ومسافة النقطة عنه وقدم العمود عليها.</p>
+        <h2>The plane — equation and distance</h2>
+        <p>Change the plane’s coefficients and drag the point S, and watch the plane drawn, the distance from the point to the plane, and the foot of the perpendicular.</p>
         <div class="point-controls" id="planes-controls"></div>
         <div class="formula" dir="ltr">Ax + By + Cz + D = 0</div>
         <div class="geo-readout" id="planes-readout"></div>
-        <h3>تقاطع ثلاثة مستويات</h3>
-        <p>لكل مستوى ناظم <bdi dir="ltr">N = (A, B, C)</bdi> عمودي عليه. احسب الضرب الثلاثي القياسي للنواظم الثلاثة: لو ≠ 0 فالنواظم غير مستوية وتتقاطع المستويات في <strong>نقطة واحدة</strong>. لو = 0 فالنواظم مستوية، وبالحذف بين المعادلات: إما تتكرر نفس المعادلة فيكون التقاطع <strong>خطًا</strong>، أو يظهر تناقض فلا يوجد تقاطع. ومسافة نقطة S عن مستوى هي <bdi dir="ltr">|Ax<sub>0</sub> + By<sub>0</sub> + Cz<sub>0</sub> + D| / √(A² + B² + C²)</bdi>.</p>
+        <h3>Intersection of three planes</h3>
+        <p>Each plane has a normal <bdi dir="ltr">N = (A, B, C)</bdi> perpendicular to it. Compute the scalar triple product of the three normals: if it is ≠ 0, the normals are non-coplanar and the planes meet in <strong>a single point</strong>. If it is = 0, the normals are coplanar, and eliminating between the equations: either the same equation repeats, so the intersection is <strong>a line</strong>, or a contradiction appears and there is no intersection. The distance from a point S to a plane is <bdi dir="ltr">|Ax<sub>0</sub> + By<sub>0</sub> + Cz<sub>0</sub> + D| / √(A² + B² + C²)</bdi>.</p>
       </div>
       <div id="planes-graph"></div>
     </div>
     <div class="geo-section">
-      <h2>التطبيق — أسئلة المحاضرة بحلولها</h2>
-      <p class="lead">أسئلة Lecture 8 (تقاطع المستويات ومسافة نقطة عن مستوى) بحلولها خطوة بخطوة.</p>
+      <h2>Worked examples</h2>
+      <p class="lead">Step-by-step solutions: the intersection of three planes, and the distance from a point to a plane.</p>
       <div id="planes-examples"></div>
     </div>
   </section>
