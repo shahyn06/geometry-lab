@@ -3,8 +3,8 @@
 .geo-layout{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:20px;align-items:start;margin-top:20px}
 @media (max-width:900px){.geo-layout{grid-template-columns:1fr}}
 
-.geo-panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px #33255e0d}
-.geo-panel h2{margin:0 0 6px;font-size:1.15rem;color:var(--ink)}
+.geo-panel{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:none}
+.geo-panel h2{margin:0 0 6px;font-size:1.15rem;color:var(--ink);font-weight:800}
 .geo-panel h3{margin:18px 0 6px;font-size:1rem;color:var(--ink)}
 .geo-panel p{color:var(--muted);line-height:1.9;margin:6px 0}
 .geo-panel .formula{background:var(--surface-inset);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;overflow-x:auto;text-align:center;color:var(--ink)}
@@ -26,20 +26,22 @@
 .geo-readout .metric strong{font-size:1.15rem;color:var(--teal-dark)}
 :root[data-theme="dark"] .geo-readout .metric strong{color:var(--teal)}
 
-.graph3d-wrap{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.graph3d-wrap{position:relative;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
 .graph3d{display:block;width:100%;height:520px;touch-action:none;cursor:default}
 .graph3d:active{cursor:default}
 @media (max-width:900px){.graph3d{height:420px}}
 .graph3d-tools{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:6px}
-.graph3d-tools button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--teal-dark);font-size:1.1rem;cursor:pointer;box-shadow:0 2px 8px #33255e14}
+.graph3d-tools button{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--teal-dark);font-size:1.1rem;cursor:pointer;box-shadow:none}
 :root[data-theme="dark"] .graph3d-tools button{color:var(--teal)}
 .graph3d-hint{margin:0;padding:8px 14px;font-size:.82rem;color:var(--muted);background:var(--surface-inset);border-top:1px solid var(--line)}
 .grid-line{stroke:var(--graph-grid);stroke-width:1}
 .grid-axis{stroke:var(--graph-axis);stroke-width:1.2;opacity:.55}
 .axis-line{stroke-width:2}
-.axis-x{stroke:#c0524a}.axis-y{stroke:#7c5cd6}.axis-z{stroke:#cf8342}
+.axis-x{stroke:#e5484d}.axis-y{stroke:#0066ff}.axis-z{stroke:#16181d}
 .axis-label{font-size:17px;font-weight:700;font-style:italic}
-.axis-label.axis-x{fill:#c0524a}.axis-label.axis-y{fill:#7c5cd6}.axis-label.axis-z{fill:#cf8342}
+.axis-label.axis-x{fill:#e5484d}.axis-label.axis-y{fill:#0066ff}.axis-label.axis-z{fill:#16181d}
+:root[data-theme="dark"] .axis-z{stroke:#e8ecf4}
+:root[data-theme="dark"] .axis-label.axis-z{fill:#e8ecf4}
 .tick-label{font-size:11px;fill:var(--graph-muted);text-anchor:middle}
 .origin-label{font-style:italic;font-weight:700}
 .proj-line{stroke:var(--graph-muted);stroke-width:1.2;stroke-dasharray:5 5;opacity:.8}
@@ -51,10 +53,10 @@
 
 /* Lessons + solved examples */
 .geo-section{margin-top:26px}
-.geo-section>h2{color:var(--ink);font-size:1.3rem;margin:0 0 4px}
+.geo-section>h2{color:var(--ink);font-size:1.3rem;margin:0 0 4px;font-weight:800}
 .geo-section>.lead{color:var(--muted);line-height:1.9;margin:0 0 14px}
-.example-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 10px 30px #33255e0d}
-.example-card h3{margin:0 0 8px;color:var(--ink);font-size:1.05rem}
+.example-card{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:none}
+.example-card h3{margin:0 0 8px;color:var(--ink);font-size:1.05rem;font-weight:800}
 .example-card .q{color:var(--ink);line-height:1.9}
 .solution-steps{margin:12px 0 0;padding:0;list-style:none;counter-reset:step}
 .solution-steps li{position:relative;padding:3px 2px;margin:0;background:transparent;border:none;color:var(--muted);line-height:2}

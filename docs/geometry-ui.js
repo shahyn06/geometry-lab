@@ -1,6 +1,6 @@
 /* Geometry Lab — topic modules. Each workspace tab gets a scene + controls
    + the lecture's own questions with detailed solutions (قسم التطبيق). */
-import { Graph3D } from './graph3d.js?v=3';
+import { Graph3D } from './graph3d.js?v=4';
 
 const $ = (s, c = document) => c.querySelector(s);
 const fmt = n => {
@@ -149,14 +149,14 @@ function initCoords() {
     P2: { x: 2, y: 0, z: 3 },
     M: null,
   };
-  graph.addPoint('P1', state.P1, { color: '#7c5cd6', label: 'P₁' });
+  graph.addPoint('P1', state.P1, { color: '#0066ff', label: 'P₁' });
   graph.addPoint('P2', state.P2, { color: '#cf8342', label: 'P₂' });
   graph.addSegment('P1', 'P2', { color: '#cf8342' });
   graph.reset();
 
   const controls = $('#coords-controls');
   const cards = {};
-  for (const [id, label, color] of [['P1', 'P₁', '#7c5cd6'], ['P2', 'P₂', '#cf8342']]) {
+  for (const [id, label, color] of [['P1', 'P₁', '#0066ff'], ['P2', 'P₂', '#cf8342']]) {
     const card = document.createElement('div');
     card.className = 'point-card';
     card.innerHTML = `
@@ -403,7 +403,7 @@ let sphereGraph = null;
 function initSphere() {
   const state = { C: { x: 0, y: 1, z: 1 }, r: 3 };
   const graph = new Graph3D($('#sphere-graph'), { onPointMove: () => { Object.assign(state.C, graph.points.get('C').pos); card.sync(); update(); } });
-  graph.addPoint('C', state.C, { color: '#7c5cd6', label: 'C' });
+  graph.addPoint('C', state.C, { color: '#0066ff', label: 'C' });
   graph.addExtra((g, project) => {
     const C = state.C, r = state.r;
     const ring = (plane) => {
@@ -418,10 +418,10 @@ function initSphere() {
       }
       return pts.join(' ');
     };
-    svgEl('polyline', { points: ring('xy'), fill: 'none', stroke: '#7c5cd6', 'stroke-width': 1.6, opacity: .85 }, g);
-    svgEl('polyline', { points: ring('xz'), fill: 'none', stroke: '#7c5cd6', 'stroke-width': 1.2, opacity: .45, 'stroke-dasharray': '5 5' }, g);
+    svgEl('polyline', { points: ring('xy'), fill: 'none', stroke: '#0066ff', 'stroke-width': 1.6, opacity: .85 }, g);
+    svgEl('polyline', { points: ring('xz'), fill: 'none', stroke: '#0066ff', 'stroke-width': 1.2, opacity: .45, 'stroke-dasharray': '5 5' }, g);
     const cc = project(C);
-    svgEl('circle', { cx: cc.x, cy: cc.y, r: r * graph.scale * 0.92, fill: '#7c5cd614', stroke: '#7c5cd6', 'stroke-width': 2 }, g);
+    svgEl('circle', { cx: cc.x, cy: cc.y, r: r * graph.scale * 0.92, fill: '#0066ff14', stroke: '#0066ff', 'stroke-width': 2 }, g);
     const surf = project({ x: C.x + r, y: C.y, z: C.z });
     svgEl('line', { x1: cc.x, y1: cc.y, x2: surf.x, y2: surf.y, stroke: '#cf8342', 'stroke-width': 2.5 }, g);
     const t = svgEl('text', { x: (cc.x + surf.x) / 2, y: (cc.y + surf.y) / 2 - 8, class: 'point-label', fill: '#cf8342' }, g);
@@ -431,7 +431,7 @@ function initSphere() {
 
   const controls = $('#sphere-controls');
   const card = pointCard(controls, {
-    label: 'المركز C', color: '#7c5cd6', pos: state.C,
+    label: 'المركز C', color: '#0066ff', pos: state.C,
     onChange: () => { graph.setPoint('C', state.C); update(); },
   });
   const rWrap = document.createElement('div');
@@ -561,14 +561,14 @@ function initVectors() {
     },
   });
   graph.addPoint('O', { x: 0, y: 0, z: 0 }, { color: '#8a7cb8', label: 'O', draggable: false });
-  graph.addPoint('A', state.A, { color: '#7c5cd6', label: 'u' });
+  graph.addPoint('A', state.A, { color: '#0066ff', label: 'u' });
   graph.addPoint('B', state.B, { color: '#cf8342', label: 'v' });
-  graph.addSegment('O', 'A', { color: '#7c5cd6', width: 3 });
+  graph.addSegment('O', 'A', { color: '#0066ff', width: 3 });
   graph.addSegment('O', 'B', { color: '#cf8342', width: 3 });
   graph.reset();
 
   const controls = $('#vectors-controls');
-  const cardA = pointCard(controls, { label: 'المتجه u — الطرف A', color: '#7c5cd6', pos: state.A, onChange: () => { graph.setPoint('A', state.A); update(); } });
+  const cardA = pointCard(controls, { label: 'المتجه u — الطرف A', color: '#0066ff', pos: state.A, onChange: () => { graph.setPoint('A', state.A); update(); } });
   const cardB = pointCard(controls, { label: 'المتجه v — الطرف B', color: '#cf8342', pos: state.B, onChange: () => { graph.setPoint('B', state.B); update(); } });
 
   const cross = (a, b) => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
@@ -715,7 +715,7 @@ function initLine() {
       card1.sync(); card2.sync(); update();
     },
   });
-  graph.addPoint('P1', state.P1, { color: '#7c5cd6', label: 'P₁' });
+  graph.addPoint('P1', state.P1, { color: '#0066ff', label: 'P₁' });
   graph.addPoint('P2', state.P2, { color: '#cf8342', label: 'P₂' });
   graph.addSegment('P1', 'P2', { color: '#5f43b0', width: 2 });
   graph.addExtra((g, project) => {
@@ -727,7 +727,7 @@ function initLine() {
   graph.reset();
 
   const controls = $('#line-controls');
-  const card1 = pointCard(controls, { label: 'النقطة P₁', color: '#7c5cd6', pos: state.P1, onChange: () => { graph.setPoint('P1', state.P1); update(); } });
+  const card1 = pointCard(controls, { label: 'النقطة P₁', color: '#0066ff', pos: state.P1, onChange: () => { graph.setPoint('P1', state.P1); update(); } });
   const card2 = pointCard(controls, { label: 'النقطة P₂', color: '#cf8342', pos: state.P2, onChange: () => { graph.setPoint('P2', state.P2); update(); } });
 
   const gcd3 = (a, b, c) => {
@@ -843,11 +843,11 @@ function initSystems() {
   const graph = new Graph3D($('#systems-graph'), {
     onPointMove: () => { Object.assign(state.P, graph.points.get('P').pos); card.sync(); update(); },
   });
-  graph.addPoint('P', state.P, { color: '#7c5cd6', label: 'P' });
+  graph.addPoint('P', state.P, { color: '#0066ff', label: 'P' });
   graph.reset();
 
   const controls = $('#systems-controls');
-  const card = pointCard(controls, { label: 'النقطة P', color: '#7c5cd6', pos: state.P, onChange: () => { graph.setPoint('P', state.P); update(); } });
+  const card = pointCard(controls, { label: 'النقطة P', color: '#0066ff', pos: state.P, onChange: () => { graph.setPoint('P', state.P); update(); } });
 
   function update() {
     const { x, y, z } = state.P;
@@ -1000,7 +1000,7 @@ function initLineeq() {
       card0.sync(); cardQ.sync(); update();
     },
   });
-  graph.addPoint('P0', state.P0, { color: '#7c5cd6', label: 'P₀' });
+  graph.addPoint('P0', state.P0, { color: '#0066ff', label: 'P₀' });
   graph.addPoint('Q', state.Q, { color: '#cf8342', label: 'Q' });
   graph.addSegment('P0', 'Q', { color: '#5f43b0', width: 2 });
   graph.addExtra((g, project) => {
@@ -1012,7 +1012,7 @@ function initLineeq() {
   graph.reset();
 
   const controls = $('#lineeq-controls');
-  const card0 = pointCard(controls, { label: 'نقطة البداية P₀', color: '#7c5cd6', pos: state.P0, onChange: () => { graph.setPoint('P0', state.P0); update(); } });
+  const card0 = pointCard(controls, { label: 'نقطة البداية P₀', color: '#0066ff', pos: state.P0, onChange: () => { graph.setPoint('P0', state.P0); update(); } });
   const cardQ = pointCard(controls, { label: 'نقطة الاتجاه Q', color: '#cf8342', pos: state.Q, onChange: () => { graph.setPoint('Q', state.Q); update(); } });
   const lamWrap = document.createElement('div');
   lamWrap.className = 'point-card';
@@ -1099,8 +1099,8 @@ function initTwolines() {
       update();
     },
   });
-  graph.addPoint('A1', state.A1, { color: '#7c5cd6', label: 'A₁' });
-  graph.addPoint('A2', state.A2, { color: '#7c5cd6', label: 'A₂' });
+  graph.addPoint('A1', state.A1, { color: '#0066ff', label: 'A₁' });
+  graph.addPoint('A2', state.A2, { color: '#0066ff', label: 'A₂' });
   graph.addPoint('B1', state.B1, { color: '#cf8342', label: 'B₁' });
   graph.addPoint('B2', state.B2, { color: '#cf8342', label: 'B₂' });
   graph.addPoint('S', state.S, { color: '#3d9a50', label: 'S' });
@@ -1118,7 +1118,7 @@ function initTwolines() {
 
   const controls = $('#twolines-controls');
   const defs = [
-    ['A1', 'L₁ — النقطة A₁', '#7c5cd6'], ['A2', 'L₁ — النقطة A₂', '#7c5cd6'],
+    ['A1', 'L₁ — النقطة A₁', '#0066ff'], ['A2', 'L₁ — النقطة A₂', '#0066ff'],
     ['B1', 'L₂ — النقطة B₁', '#cf8342'], ['B2', 'L₂ — النقطة B₂', '#cf8342'],
     ['S', 'النقطة S', '#3d9a50'],
   ];
@@ -1253,14 +1253,14 @@ function initPlanes() {
     const R = 4.6;
     const corner = (su, sv) => project({ x: H.x + R * (su * u.x + sv * v.x), y: H.y + R * (su * u.y + sv * v.y), z: H.z + R * (su * u.z + sv * v.z) });
     const pts = [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)].map(p => `${p.x},${p.y}`).join(' ');
-    svgEl('polygon', { points: pts, fill: '#7c5cd622', stroke: '#7c5cd6', 'stroke-width': 1.6 }, g);
+    svgEl('polygon', { points: pts, fill: '#0066ff22', stroke: '#0066ff', 'stroke-width': 1.6 }, g);
     for (const t of [-0.5, 0, 0.5]) {
       const a = project({ x: H.x + R * t * u.x - R * v.x, y: H.y + R * t * u.y - R * v.y, z: H.z + R * t * u.z - R * v.z });
       const b = project({ x: H.x + R * t * u.x + R * v.x, y: H.y + R * t * u.y + R * v.y, z: H.z + R * t * u.z + R * v.z });
-      svgEl('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: '#7c5cd6', 'stroke-width': 0.8, opacity: 0.35 }, g);
+      svgEl('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: '#0066ff', 'stroke-width': 0.8, opacity: 0.35 }, g);
       const c = project({ x: H.x - R * u.x + R * t * v.x, y: H.y - R * u.y + R * t * v.y, z: H.z - R * u.z + R * t * v.z });
       const d = project({ x: H.x + R * u.x + R * t * v.x, y: H.y + R * u.y + R * t * v.y, z: H.z + R * u.z + R * t * v.z });
-      svgEl('line', { x1: c.x, y1: c.y, x2: d.x, y2: d.y, stroke: '#7c5cd6', 'stroke-width': 0.8, opacity: 0.35 }, g);
+      svgEl('line', { x1: c.x, y1: c.y, x2: d.x, y2: d.y, stroke: '#0066ff', 'stroke-width': 0.8, opacity: 0.35 }, g);
     }
   });
   graph.reset();
@@ -1269,7 +1269,7 @@ function initPlanes() {
   const coefCard = document.createElement('div');
   coefCard.className = 'point-card';
   coefCard.innerHTML = `
-    <header><span class="dot" style="background:#7c5cd6"></span><strong>معاملات المستوى</strong></header>
+    <header><span class="dot" style="background:#0066ff"></span><strong>معاملات المستوى</strong></header>
     <div class="point-xyz">
       <label>A <input type="number" step="1" data-k="A" value="${state.plane.A}"></label>
       <label>B <input type="number" step="1" data-k="B" value="${state.plane.B}"></label>

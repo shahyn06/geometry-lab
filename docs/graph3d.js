@@ -103,7 +103,7 @@ export class Graph3D {
     return { x: cA * u + sA * v, y: -sA * u + cA * v };
   }
 
-  addPoint(id, pos, { color = '#7c5cd6', label = id, draggable = true } = {}) {
+  addPoint(id, pos, { color = '#0066ff', label = id, draggable = true } = {}) {
     this.points.set(id, { pos: { ...pos }, color, label, draggable });
     this.render();
   }
